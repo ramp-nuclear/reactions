@@ -3,15 +3,22 @@
 """
 from enum import Enum
 
-__all__ = ['Particle', 'Photon', 'Proton', 'Neutron', 'Deutron', 'Triton',
-           'He3', 'Alpha', 'Electron', 'Positron']
+__all__ = [
+    'Alpha',
+    'Deutron',
+    'Electron',
+    'He3',
+    'Neutron',
+    'Particle',
+    'Photon',
+    'Positron',
+    'Proton',
+    'Triton',
+]
 
-from typing import Any, Type, TypeVar
+from typing import Any, Self
 
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from isotopes import ZAID, Isotope
 
 
 class Particle:
@@ -39,26 +46,29 @@ class Particle:
 
     __str__ = __repr__
 
+    @property
+    def zaid(self) -> ZAID | None:
+        """The ground-state nucleus this particle is (e.g. H1 for a proton), or None if it isn't a nucleus."""
+        if self.A == 0 or self.Z < 0:
+            return None
+        return Isotope.from_zaid_with_fallback(ZAID(self.Z, self.A, 0))
+
     def __eq__(self: Self, other: Self) -> bool:
+        """Particles only equal particles. To compare with a nucleus, use :attr:`zaid`."""
         if not isinstance(other, Particle):
             return NotImplemented
-        return (self.Z == other.Z
-                and self.A == other.A
-                and self._name == other._name
-                and self._representation == other._representation
-                )
+        return (self.Z, self.A, self._name, self._representation) == (
+            other.Z, other.A, other._name, other._representation)
 
     def __hash__(self):
         return hash((self.Z, self.A, self._name, self._representation))
 
     def serialize(self) -> tuple[str, dict]:
-        return self.ser_identifier, dict(charge=self.Z, 
-                                         mass=self.A, 
-                                         name=self._name, 
-                                         sign=self._representation)
+        return self.ser_identifier, {"charge": self.Z, "mass": self.A, "name": self._name,
+                                     "sign": self._representation}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], **_) -> Self:
+    def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
         return cls(**d)
 
 

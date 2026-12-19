@@ -3,5 +3,6 @@ __pycache__
 .idea
 .hypothesis
 build
+dist
 docs/build
 docs/source/_static

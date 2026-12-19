@@ -10,11 +10,22 @@ This package is used to define nuclear reactions, which are data objects that
 contain information about nuclear reactions, such as fission, (n,2n) and so
 on.
 
-This package provides several classes, each one meant for a different type of
-use. 
-Reactions are (a->b) transmutations between two specific isotopes.
-ProtoReactions are reactions of a given type on a given parent isotope, such
-as U235(n,f).
+This package provides four concepts, each with one responsibility:
+
+* A **channel** (:class:`~reactions.channel.ReactionChannel`, catalogued in
+  :class:`~reactions.channel.Channel`) is the general kind of a reaction, such
+  as (n,2n) or fission, independent of any parent.
+* A **reaction** (:class:`~reactions.reaction.Reaction`) is a channel acting on
+  a given parent, such as U235(n,f), with its energy, neutron yield and any
+  known branching data. It has no single target.
+* A **branch** (:class:`~reactions.reaction.ReactionBranch`) is a reaction
+  producing one specific target, such as U235(n,f)I135.
+* A **production reaction** (:class:`~reactions.production.ProductionReaction`)
+  is everything on a parent that yields a given nucleus, such as all
+  proton-producing reactions on Fe56.
+
+Equal objects are always the same object, so they are cheap to create
+repeatedly.
 
 If you are looking at this package for anything except to import its classes
 with information you can supply from elsewhere, then you are going beyond

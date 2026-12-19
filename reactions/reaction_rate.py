@@ -1,64 +1,41 @@
 """Module for defining common ways to report reaction rates.
 
 """
-from typing import Any, Generator, Type, TypeVar
-
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from collections.abc import Iterator
+from typing import Any, Self
 
 import numpy as np
 from isotopes import ZAID
 from ramp_core.serializable import Serializable, deserialize_default
 
-from reactions.reaction import ReactionType
+from ._util import eV
+from .reaction import ReactionLike
 
 PerSecondCm3 = float
-eV = float
 
 __all__ = ['ReactionRate']
 
 
 class ReactionRate:
-    """This object holds the common way to report reaction rate data.
+    """The rate of a reaction in a component.
+
+    Parameters
+    ----------
+    component - Structural name for the component this reaction happens in.
+    reaction - The reaction measured.
+    mean - Average reaction rate in the component, in 1/(s*cm^3).
+    std - Absolute error of the mean. For now, best assumed to be a 1-sigma standard deviation
+          of a normally distributed result.
 
     """
 
     ser_identifier = "ReactionRate"
 
-    def __init__(self, component: str, reaction: ReactionType,
-                 mean: PerSecondCm3, std: PerSecondCm3):
-        r"""Object initialization
-
-        Parameters
-        ----------
-        component - Structural name for the Component this reaction happens in.
-        reaction - Reaction measured
-        mean - Average reaction mean in the component, in 1/(s*cm^3)
-        std - Absolute error in the reaction mean average reported.
-                     For now it is best to assume this represents a 1-\sigma
-                     standard deviation in a normally distributed result.
-        """
-
+    def __init__(self, component: str, reaction: ReactionLike, mean: PerSecondCm3, std: PerSecondCm3):
         self.component = component
         self.reaction = reaction
         self.mean = mean
         self.std = std
-
-    @classmethod
-    def from_other(cls, other: "ReactionRate",
-                   mean: PerSecondCm3, std: PerSecondCm3) -> "ReactionRate":
-        """Use one reaction rate to make another different one
-
-        Parameters
-        ----------
-        other - Template reaction rate to use
-        mean - Reaction rate mean value for the new ReactionRate
-        std - Reaction rate std value for the new ReactionRate
-
-        """
-        return cls(other.component, other.reaction, mean, std)
 
     def __eq__(self, other: "ReactionRate"):
         if not isinstance(other, ReactionRate):
@@ -69,82 +46,55 @@ class ReactionRate:
                     np.isclose(self.std, other.std, rtol=1e-10, atol=1e-14),
                     ))
 
+    def __repr__(self) -> str:
+        return f"ReactionRate({self.component!r}, {self.reaction}, {self.mean}, {self.std})"
+
     @property
     def parent(self) -> ZAID:
-        """Return the parent isotope for the reaction here
-
-        """
-
+        """The parent nucleus of the reaction."""
         return self.reaction.parent
 
     @property
     def target(self) -> ZAID:
-        """Returns the target if available.
+        """The target of the reaction.
 
         Raises
         ------
-        AttributeError if not available.
+        AttributeError if the reaction has no single target (a :class:`reactions.reaction.Reaction`).
 
         """
         return self.reaction.target
 
     @property
-    def branching(self) -> dict[ZAID, float]:
-        return self.reaction.branching
-
-    def expand(self) -> Generator["ReactionRate", None, None]:
-        """Return the target isotope for this reaction, if possible.
-
-        Raises
-        ------
-        AttributeError if reaction has no target
-
-        """
-
-        for reaction, branching in self.reaction.branches():
-            yield ReactionRate(self.component, reaction,
-                               self.mean * branching,
-                               self.std * branching)
-
-    # noinspection PyMissingOrEmptyDocstring
-    @property
-    def rate(self) -> PerSecondCm3: 
-        return self.mean
-
-    @property
-    def typus(self) -> str:
-        """Return a string representation of the type of this reaction
-
-        """
-        return self.reaction.typus
+    def label(self) -> str:
+        """How the reaction kind is written, e.g. ``(n,2n)``."""
+        return self.reaction.label
 
     @property
     def nu(self) -> float:
-        """Return the mean number of emitted neutrons per event
-
-        """
+        """Mean number of neutrons emitted per event."""
         return self.reaction.nu
 
     @property
     def energy(self) -> eV:
-        """Returns the usable energy of a single reaction of this type, in eV.
-        Defaults to 0. if the reaction doesn't have a listed energy.
+        """Energy released per event, in eV."""
+        return self.reaction.energy
 
-        Returns
-        -------
+    def expand(self) -> Iterator["ReactionRate"]:
+        """This rate split into one rate per product of the reaction.
+
+        Each yielded rate is of ``reaction.branch(product)``, scaled by the product's amount, so it is
+        the production rate of that product from the parent. A rate of a branch or of a production
+        reaction yields itself, and a reaction with no products yields nothing.
 
         """
-        try:
-            return self.reaction.energy
-        except AttributeError:
-            return 0.
+        for product, amount in self.reaction.products().items():
+            yield ReactionRate(self.component, self.reaction.branch(product), self.mean * amount, self.std * amount)
 
     def __mul__(self, other: float):
         if not isinstance(other, float):
             return NotImplemented
-        return type(self).from_other(self, 
-                                     mean=self.rate * other, 
-                                     std=self.std * other)
+        return ReactionRate(self.component, self.reaction, self.mean * other, self.std * other)
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
         return self.ser_identifier, {"component": self.component,
@@ -153,9 +103,9 @@ class ReactionRate:
                                      "std": self.std}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, 
-                    supported: dict[str, Type[Serializable]]) -> Self:
-        reaction = deserialize_default(d["reaction"], supported=supported)
-        del d["reaction"]
-        return cls(reaction=reaction, **d)
-
+    def deserialize(cls: type[Self], d: dict[str, Any], *,
+                    supported: dict[str, type[Serializable]]) -> Self:
+        return cls(component=d["component"],
+                   reaction=deserialize_default(d["reaction"], supported=supported),
+                   mean=d["mean"],
+                   std=d["std"])

@@ -29,7 +29,7 @@ jobs:
         pip install .
     - name: Run and import
       run: |
-        python3 -c "from reactions import ProtoReaction"
+        python3 -c "from reactions import Reaction"
 
   test:
     runs-on: ubuntu-latest

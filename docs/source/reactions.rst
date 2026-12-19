@@ -3,18 +3,24 @@ Reference Guide
 
 .. automodule:: reactions
 
-Reaction Types
---------------
+Channels
+--------
+
+.. automodule:: reactions.channel
+    :members:
+    :undoc-members:
+
+Reactions and Branches
+----------------------
 
 .. automodule:: reactions.reaction
     :members:
 
-Reaction Categories
--------------------
+Production Reactions
+--------------------
 
-.. automodule:: reactions.reaction_category
+.. automodule:: reactions.production
     :members:
-    :undoc-members:
 
 Reaction Rates
 --------------

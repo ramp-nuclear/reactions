@@ -1,522 +1,248 @@
-"""Main Reactions package code. A reaction is the data behind the reaction.
-This will include the list of known reactions.
+"""Reactions on a specific parent nucleus.
+
+* :class:`Reaction` - a channel acting on a parent, with its per-event data (energy, nu) and,
+  optionally, the known branching into products. It has no single target.
+* :class:`ReactionBranch` - one outcome of a :class:`Reaction`: the reaction plus one target nucleus.
+* :class:`ReactionLike` - the interface shared by these and by
+  :class:`reactions.production.ProductionReaction`.
+
+Equal reactions are always the same object (see :mod:`reactions._interning`), so they are cheap to
+create repeatedly.
 
 """
 
-from typing import Any, Generator, Hashable, Iterable, Protocol, Sequence, Type, TypeVar
+from collections.abc import Mapping
+from dataclasses import KW_ONLY, dataclass, field, fields
+from typing import Any, Protocol, Self, runtime_checkable
 
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from isotopes import ZAID
 
-from isotopes import ZAID, Isotope
-from ramp_core.serializable import Serializable, deserialize_default
+from ._interning import Interned, construct
+from ._util import FrozenMap, eV, zaid_from_int
+from .channel import ReactionChannel
 
-from .reaction_category import ProductionReactionCategory, ReactionCategory
-from .spectrum import Spectrum
-
-__all__ = ["ReactionType", "ConcreteReaction", "Reaction", "ProtoReaction", "ProductionReaction"]
-
-eV = float
+__all__ = ["IllegalReactionCombination", "Reaction", "ReactionBranch", "ReactionLike"]
 
 
-class ReactionType(Serializable, Hashable, Protocol):
-    """A Protocol that reaction-like types must follow so they can be used under
-    a common API.
+class IllegalReactionCombination(ValueError):
+    """Raised when asking a ProductionReaction its yield from a reaction that
+    has a different parent or inducing projectile. """
 
-    """
+
+@runtime_checkable
+class ReactionLike(Protocol):
+    """What every reaction-like object provides, so they can be used under a common API."""
 
     @property
     def parent(self) -> ZAID:
-        """The parent nucleus identifier that transmutes in this reaction"""
-        raise NotImplementedError
+        """The nucleus the reaction acts on."""
+        ...
 
     @property
-    def typus(self) -> str:
-        """The type of the reaction, usually an instance of :class:`reactions.typus.Typus`"""
-        raise NotImplementedError
-
-    @property
-    def nu(self) -> float:
-        """The mean number of neutrons emitted in this reaction."""
-        raise NotImplementedError
+    def label(self) -> str:
+        """How the reaction kind is written, e.g. ``(n,2n)``."""
+        ...
 
     @property
     def energy(self) -> eV:
-        """The energy emitted by this reaction, in electron volts."""
-        raise NotImplementedError
+        """Energy released per event, in eV."""
+        ...
 
     @property
     def energy_err(self) -> eV:
-        """The uncertainty in the energy emission, in electron volts."""
-        raise NotImplementedError
+        """Uncertainty of :attr:`energy`, in eV."""
+        ...
 
     @property
-    def branching(self) -> dict[ZAID, float]:
-        """A map of which nuclei can be emitted by this reaction, and their branching ratios.
+    def nu(self) -> float:
+        """Mean number of neutrons emitted per event."""
+        ...
 
-        For backwards compatibility, consumers of this type should assume that
-        an empty dictionary does not mean no targets exist but rather
-        that there is only one branch.
+    def products(self) -> Mapping[ZAID, float]:
+        """The nuclei produced per unit of this reaction's rate. May be empty."""
+        ...
 
-        We deprecate this behavior, and in the future we want to return a dictionary of length 1 in those cases.
+    def branch(self, product: ZAID) -> "ReactionLike":
+        """This reaction restricted to producing ``product``."""
+        ...
 
-        Returns
-        -------
-        dict[ZAID, float]
-            A mapping of resulting particle and its branching.
-
-        """
-        raise NotImplementedError
-
-    def branches(self) -> Iterable[tuple["ConcreteReaction", float]]:
-        """A function that returns all Reaction branches from this reaction."""
-        raise NotImplementedError
-
-    def __str__(self) -> str:
-        return self.typus
+    def serialize(self) -> tuple[str, dict[str, Any]]:
+        ...
 
 
-# noinspection PyMissingOrEmptyDocstring
-class ConcreteReaction(ReactionType, Protocol):
-    """A ReactionType that has one specific target nuclide."""
+class _ByConstructor:
+    """Pickle support that goes through the constructor, so unpickled objects are reused too."""
 
-    @property
-    def target(self) -> ZAID:
-        """The target nucleus created by this reaction from the parent."""
-        raise NotImplementedError
+    def __reduce__(self):
+        return construct, (type(self), {f.name: getattr(self, f.name) for f in fields(self)})
 
 
-def _floatify(v) -> float:
-    return v if type(v) is float else v.item()
+@dataclass(frozen=True)
+class Reaction(_ByConstructor, metaclass=Interned):
+    """A reaction channel acting on a specific parent nucleus, without a specific target.
 
+    Parameters
+    ----------
+    parent - The nucleus the reaction acts on.
+    channel - What kind of reaction this is.
+    branching - Known products and their branching values, exactly as given by the data.
+                Values need not sum to 1 (fission yields sum to about 2). Empty means no
+                branching data, in which case :meth:`products` follows from the channel.
+    energy - Energy released per event, in eV.
+    energy_err - Uncertainty of the energy, in eV.
+    nu - Mean number of neutrons emitted per event.
 
-# noinspection PyMissingOrEmptyDocstring
-class ProtoReaction:
-    """An induced reaction that can be non-target-specific.
-    The main use for this is fission-like events where there are multiple targets
-    of interest. Another common use case is (n,alpha) when we care about the amount
-    of generated Helium-4.
+    Examples
+    --------
+    >>> from isotopes import U235, I135, Xe135
+    >>> from reactions.channel import Channel
+    >>> r = Reaction(U235, Channel.NFission, branching={I135: 0.06, Xe135: 0.002}, energy=200e6)
+    >>> r
+    U235(n,f)
+    >>> r.products()[I135]
+    0.06
+    >>> dict(Reaction(U235, Channel.NFission).products())
+    {}
+    >>> r is Reaction(U235, Channel.NFission, branching={Xe135: 0.002, I135: 0.06}, energy=200e6)
+    True
 
     """
 
-    ser_identifier = "ProtoReaction"
-    _members_ = {}
+    ser_identifier = "Reaction"
 
-    def __new__(
-        cls,
-        parent: ZAID,
-        typus: str = "",
-        *,
-        energy: eV = 0.0,
-        energy_err: eV = 0.0,
-        nu: float = 0.0,
-        branching: dict[ZAID, float] = None,
-        spectra: Sequence[Spectrum] = (),
-    ) -> "ProtoReaction":
-        """Create a new proto-reaction object.
-        This is used to implement the Singleton pattern, since a reaction can be used tens of thousands of
-        times and we can't afford to have copies.
+    parent: ZAID
+    channel: ReactionChannel
+    _: KW_ONLY
+    branching: Mapping[ZAID, float] = field(default_factory=FrozenMap)
+    energy: eV = 0.0
+    energy_err: eV = 0.0
+    nu: float = 0.0
 
-        Parameters
-        ----------
-        parent - Parent isotope.
-        typus - Type of this reaction. For example: (n, fission)
-        energy - Energy release in this reaction, in EV.
-        energy_err - Uncertainty in energy value.
-        nu - Number of released free neutrons in the reaction on average.
-        branching - A dictionary of branching ratios for different targets.
-        spectra - The resulting spectra from this reaction. Currently unused
-                  and placed as a placeholder for when spectral analysis is
-                  implemented in other packages.
+    def __post_init__(self):
+        object.__setattr__(self, "branching", FrozenMap(self.branching))
 
-        Examples
-        --------
-        >>> from isotopes import U235, I135, Xe135
-        >>> from numpy import isclose
-        >>> from reactions.reaction_category import Fission
-        >>> pr = ProtoReaction(U235, Fission.typus, energy=200e6, branching={I135: 1., Xe135:1e-3})
-        >>> pr.parent
-        U235
-        >>> bool(isclose(pr.energy, 200e6))
-        True
-        >>> len(list(pr.branches()))
-        2
+    @property
+    def label(self) -> str:
+        return self.channel.label
+
+    def products(self) -> Mapping[ZAID, float]:
+        """The nuclei produced per event.
+
+        With branching data, exactly the branching data: nothing else is added. Without it, the
+        emitted nuclei plus the residual nucleus; or nothing, if the channel has no single residual
+        (e.g. fission), since then the outcome is unknown.
 
         """
-        frozendict = frozenset(branching.items() if branching else ())
-        spectra = tuple(spectra)
-        try:
-            return cls._members_[(parent, typus, energy, energy_err, nu, frozendict, spectra)]
-        except KeyError:
-            obj = super().__new__(cls)
-            cls._members_[(parent, typus, energy, energy_err, nu, frozendict, spectra)] = obj
-            return obj
+        if self.branching:
+            return self.branching
+        if not self.channel.has_unique_residual:
+            return FrozenMap()
+        products = dict(self.channel.emitted_nuclei)
+        residual = self.channel.residual(self.parent)
+        products[residual] = products.get(residual, 0) + 1
+        return FrozenMap(products)
 
-    def __getnewargs_ex__(self):
-        return (self._parent, self._typus), dict(
-            energy=self._energy,
-            energy_err=self._energy_err,
-            nu=self._nu,
-            branching=self._branching,
-            spectra=self._spectra,
-        )
-
-    def __init__(
-        self,
-        parent: ZAID,
-        typus: str = "",
-        *,
-        branching: dict[ZAID, float],
-        energy: eV = 0.0,
-        energy_err: eV = 0.0,
-        nu: float = 0.0,
-        spectra: Sequence[Spectrum] = (),
-    ):
-        self._parent = parent
-        self._typus = typus
-        self._energy = energy
-        self._energy_err = energy_err
-        if spectra:
-            raise NotImplementedError("We don't yet support spectra, this is a placeholder currently")
-        self._spectra = tuple(spectra)
-        self._branching = branching
-        self._nu = nu
-
-    @classmethod
-    def from_reaction(
-        cls,
-        parent: ZAID,
-        reaction: ReactionCategory,
-        *,
-        branching: dict[ZAID, float] = None,
-        spectra: Sequence[Spectrum] = (),
-        nu: float = 0.0,
-        energy: eV = 0.0,
-        energy_err: eV = 0.0,
-    ) -> "ProtoReaction":
-        """Make a proto-reaction from a reaction category.
-
-        Parameters
-        ----------
-        parent - Parent isotope
-        reaction - Reaction Category to use
-        branching - Different ways this reaction can go and their fractions.
-        spectra - Spectrum of this specific reaction
-        nu - Mean number of neutrons emitted in a single event.
-        energy - Energy release of this specific reaction
-        energy_err - Error in energy release of this specific reaction
-
-        """
-        return cls(
-            parent=parent,
-            typus=str(reaction),
-            branching=branching or {},
-            nu=nu,
-            energy=energy,
-            energy_err=energy_err,
-            spectra=spectra,
-        )
-
-    @property
-    def parent(self) -> ZAID:
-        return self._parent
-
-    @property
-    def typus(self) -> str:
-        return self._typus
-
-    @property
-    def energy(self) -> eV:
-        return self._energy
-
-    @property
-    def energy_err(self) -> eV:
-        return self._energy_err
-
-    @property
-    def branching(self) -> dict[ZAID, float]:
-        return self._branching
-
-    @property
-    def nu(self) -> float:
-        return self._nu
-
-    @property
-    def spectra(self) -> tuple[Spectrum, ...]:
-        return self._spectra
-
-    def branches(self) -> Generator[tuple["Reaction", float], None, None]:
-        """Generator for the different branches this reaction has."""
-        for target, branching in self.branching.items():
-            yield Reaction(self, target), branching
-
-    def __hash__(self):
-        return hash(
-            (
-                self._parent,
-                self._typus,
-                self._energy,
-                self._energy_err,
-                self._nu,
-                frozenset(self._branching.items() if self._branching else ()),
-                self._spectra,
-            )
-        )
-
-    def __str__(self) -> str:
-        return f"{self.parent}{self.typus}"
+    def branch(self, product: ZAID) -> "ReactionBranch":
+        """This reaction restricted to producing ``product``."""
+        return ReactionBranch(self, product)
 
     def __repr__(self) -> str:
-        return (
-            f"{str(self)}: {self._energy=}, {self._energy_err=}, {self._nu=},"
-            f"{set(self._branching.items() if self._branching else ())}, {self._spectra=}"
-        )
+        return f"{self.parent}{self.label}"
 
-    def __eq__(self, other: "ProtoReaction"):
-        return (
-            self.__getnewargs_ex__() == other.__getnewargs_ex__()
-            if isinstance(other, ProtoReaction)
-            else NotImplemented
-        )
+    __str__ = __repr__
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        parent = int(self.parent)
-        branching = {int(k): _floatify(v) for k, v in self.branching.items()} if self.branching else {}
-        d = {"parent": parent, "branching": branching}
-        return (
-            self.ser_identifier,
-            {k[1:] if k.startswith("_") else k: v for k, v in self.__dict__.items() if k not in d} | d,
-        )
+        return self.ser_identifier, {
+            "parent": int(self.parent),
+            "channel": self.channel.serialize(),
+            "branching": [[int(t), float(v)] for t, v in self.branching.items()],
+            "energy": float(self.energy),
+            "energy_err": float(self.energy_err),
+            "nu": float(self.nu),
+        }
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], **_) -> Self:
-        d1 = dict(
-            parent=Isotope.from_int_with_fallback(int(d["parent"])),
-            branching=(
-                {Isotope.from_int_with_fallback(int(i)): v for i, v in d["branching"].items()}
-                if d["branching"]
-                else None
-            ),
+    def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
+        return cls(
+            zaid_from_int(d["parent"]),
+            ReactionChannel.deserialize(d["channel"][1]),
+            branching={zaid_from_int(t): v for t, v in d["branching"]},
+            energy=d["energy"],
+            energy_err=d["energy_err"],
+            nu=d["nu"],
         )
-        return cls(**(d | d1))
 
 
-# noinspection PyMissingOrEmptyDocstring
-class Reaction:
-    """An induced reaction to turn one thing into another."""
+@dataclass(frozen=True)
+class ReactionBranch(_ByConstructor, metaclass=Interned):
+    """One outcome of a :class:`Reaction`: the reaction producing a specific target.
 
-    ser_identifier = "ConcreteReaction"
-    _members_ = {}
+    A branch is a definition, e.g. "U235(n,gamma) producing U236"; it has no rate of its own.
+    A rate of it (see :class:`reactions.reaction_rate.ReactionRate`) is the production rate of
+    ``target`` through ``reaction``. If the reaction has branching data, the target must be one
+    of its entries.
 
-    def __new__(cls, proto: ProtoReaction, target: ZAID) -> "Reaction":
-        try:
-            return cls._members_[(proto, target)]
-        except KeyError:
-            obj = super().__new__(cls)
-            cls._members_[(proto, target)] = obj
-            return obj
+    Examples
+    --------
+    >>> from isotopes import H1, H2
+    >>> from reactions.channel import Channel
+    >>> b = Reaction(H1, Channel.NGamma).branch(Channel.NGamma.residual(H1))
+    >>> b, b.target == H2, dict(b.products()) == {H2: 1.0}
+    (H1(n,\\gamma)H2, True, True)
 
-    def __getnewargs__(self):
-        return self._proto, self._target
+    """
 
-    def __init__(self, proto: ProtoReaction, target: ZAID):
-        self._proto = proto
-        self._target = target
+    ser_identifier = "ReactionBranch"
+
+    reaction: Reaction
+    target: ZAID
+
+    def __post_init__(self):
+        if self.reaction.branching and self.target not in self.reaction.branching:
+            raise ValueError(f"{self.target} is not among the branches of {self.reaction}")
 
     @property
     def parent(self) -> ZAID:
-        return self._proto.parent
+        return self.reaction.parent
 
     @property
-    def target(self) -> ZAID:
-        return self._target
+    def channel(self) -> ReactionChannel:
+        return self.reaction.channel
 
     @property
-    def typus(self) -> str:
-        return self._proto.typus
-
-    @property
-    def energy(self) -> eV:
-        return self._proto.energy
-
-    @property
-    def energy_err(self) -> eV:
-        return self._proto.energy_err
-
-    @property
-    def nu(self) -> float:
-        return self._proto.nu
-
-    @property
-    def spectra(self) -> Sequence[Spectrum]:
-        return self._proto.spectra
-
-    def __str__(self):
-        return f"{self._proto}{self._target}"
-
-    def __eq__(self, other: "Reaction"):
-        return (
-            (self._proto, self._target) == (other._proto, other._target)
-            if isinstance(other, Reaction)
-            else NotImplemented
-        )
-
-    def __hash__(self):
-        return hash((self._proto, self._target))
-
-    @property
-    def branching(self):
-        return self._proto.branching
-
-    @classmethod
-    def from_reaction(
-        cls,
-        parent: ZAID,
-        reaction: ReactionCategory,
-        target: ZAID = None,
-        *,
-        spectra: Sequence[Spectrum] = (),
-        branching: dict[ZAID, float] = None,
-        nu: float = 0.0,
-        energy: eV = 0.0,
-        energy_err: eV = 0.0,
-    ) -> "Reaction":
-        """Make a reaction from a reaction category.
-
-        Parameters
-        ----------
-        parent - Parent isotope
-        reaction - Reaction Category to use
-        target - Ignored. Used so one can make a protoreaction or a reaction
-                 with the same code
-        spectra - Spectrum of this specific reaction
-        branching - How this reaction branches out. If None, assumes it just
-        doesn't.
-        nu - Mean number of emitted neutrons per event.
-        energy - Energy release of this specific reaction
-        energy_err - Error in energy release of this specific reaction
-
-        """
-        proto = ProtoReaction.from_reaction(
-            parent, reaction, spectra=spectra, energy=energy, nu=nu, branching=branching or {}, energy_err=energy_err
-        )
-        target = target if target is not None else reaction.calc_target(parent)
-        return cls(proto, target)
-
-    def branches(self) -> Generator[tuple["Reaction", float], None, None]:
-        yield self, 1.0
-
-    def __repr__(self):
-        return str(self)
-
-    def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, {"proto": self._proto.serialize(), "target": self.target}
-
-    @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], *, supported: dict[str, Type[Serializable]]) -> Self:
-        return cls(
-            proto=deserialize_default(d["proto"], supported=supported, default=ProtoReaction),
-            target=Isotope.from_int_with_fallback(d["target"]),
-        )
-
-
-# noinspection PyMissingOrEmptyDocstring
-class ProductionReaction:
-    """Specific production of some nuclide from a parent isotope"""
-
-    ser_identifier = "ProductionReaction"
-    _members_ = {}
-
-    def __new__(cls, parent: ZAID, target: ZAID, typus: str):
-        try:
-            return cls._members_[(parent, target, typus)]
-        except KeyError:
-            obj = super().__new__(cls)
-            cls._members_[(parent, target, typus)] = obj
-            return obj
-
-    def __getnewargs__(self):
-        return self._parent, self._target, self._typus
-
-    def __init__(self, parent: ZAID, target: ZAID, typus: str):
-        self._parent = parent
-        self._target = target
-        self._typus = typus
-
-    @classmethod
-    def from_reaction(cls, parent: ZAID, reaction: ProductionReactionCategory) -> "ProductionReaction":
-        """Creates a ProductionReaction from a category for a specific parent.
-
-        Parameters
-        ----------
-        parent - Parent isotope that generates the target
-        reaction - ProductionReactionCategory, such as (n,xp) for H1.
-
-        """
-        return cls(parent, reaction.produces, reaction.typus)
-
-    @property
-    def parent(self) -> ZAID:
-        return self._parent
-
-    @property
-    def target(self) -> ZAID:
-        return self._target
-
-    @property
-    def typus(self) -> str:
-        return self._typus
-
-    @property
-    def nu(self) -> float:
-        """Return mean number of neutrons emitted in this reaction.
-
-        For production reactions this is just 0.
-
-        """
-        return 0.0
+    def label(self) -> str:
+        return self.reaction.label
 
     @property
     def energy(self) -> eV:
-        """Returns the produced energy by this reaction.
-
-        For production reactions this is always 0.
-        """
-        return 0.0
+        return self.reaction.energy
 
     @property
     def energy_err(self) -> eV:
-        return 0.0
+        return self.reaction.energy_err
 
     @property
-    def branching(self) -> dict[ZAID, float]:
-        return {}
+    def nu(self) -> float:
+        return self.reaction.nu
 
-    def __hash__(self):
-        return hash((self._parent, self._target, self._typus))
+    def products(self) -> Mapping[ZAID, float]:
+        """Just the target: a rate of this branch is the production rate of its target."""
+        return FrozenMap({self.target: 1.0})
 
-    def branches(self) -> Generator[tuple["ProductionReaction", float], None, None]:
-        yield self, 1.0
+    def branch(self, product: ZAID) -> Self:
+        """This branch itself, if ``product`` is its target."""
+        if product != self.target:
+            raise IllegalReactionCombination(f"{self} only produces {self.target}, not {product}")
+        return self
 
-    def __str__(self):
-        return self.typus
+    def __repr__(self) -> str:
+        return f"{self.reaction}{self.target}"
 
-    def __eq__(self, other: "ProductionReaction") -> bool:
-        return (
-            (self.parent == other.parent and self.target == other.target and self.typus == other.typus)
-            if isinstance(other, type(self))
-            else NotImplemented
-        )
+    __str__ = __repr__
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, dict(parent=self.parent, target=self.target, typus=self.typus)
+        return self.ser_identifier, {"reaction": self.reaction.serialize(), "target": int(self.target)}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], **_) -> Self:
-        return cls(
-            parent=Isotope.from_int_with_fallback(d["parent"]),
-            target=Isotope.from_int_with_fallback(d["target"]),
-            typus=d["typus"],
-        )
+    def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
+        return cls(Reaction.deserialize(d["reaction"][1]), zaid_from_int(d["target"]))
