@@ -1,0 +1,1104 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Guide &mdash; Reactions  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8a448e45"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tests" href="tests.html" />
+    <link rel="prev" title="Welcome to Reactions’s documentation!" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reference Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-reactions.channel">Channels</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.channel.NoUniqueResidualError"><code class="docutils literal notranslate"><span class="pre">NoUniqueResidualError</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.channel.Channel"><code class="docutils literal notranslate"><span class="pre">Channel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.N2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2N"><code class="docutils literal notranslate"><span class="pre">Channel.N2N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2N2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.N2N2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2N2P"><code class="docutils literal notranslate"><span class="pre">Channel.N2N2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N2NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2ND"><code class="docutils literal notranslate"><span class="pre">Channel.N2ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2NHe3"><code class="docutils literal notranslate"><span class="pre">Channel.N2NHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2NP"><code class="docutils literal notranslate"><span class="pre">Channel.N2NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2NPAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N2NPAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2NT"><code class="docutils literal notranslate"><span class="pre">Channel.N2NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N2P"><code class="docutils literal notranslate"><span class="pre">Channel.N2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.N3Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3N"><code class="docutils literal notranslate"><span class="pre">Channel.N3N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3N2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.N3N2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3N2P"><code class="docutils literal notranslate"><span class="pre">Channel.N3N2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3N2PAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N3N2PAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N3NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3ND"><code class="docutils literal notranslate"><span class="pre">Channel.N3ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3NHe3"><code class="docutils literal notranslate"><span class="pre">Channel.N3NHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3NP"><code class="docutils literal notranslate"><span class="pre">Channel.N3NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3NPAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N3NPAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3NT"><code class="docutils literal notranslate"><span class="pre">Channel.N3NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N3P"><code class="docutils literal notranslate"><span class="pre">Channel.N3P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4N"><code class="docutils literal notranslate"><span class="pre">Channel.N4N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4N2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.N4N2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4N2P"><code class="docutils literal notranslate"><span class="pre">Channel.N4N2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N4NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4ND"><code class="docutils literal notranslate"><span class="pre">Channel.N4ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4NHe3"><code class="docutils literal notranslate"><span class="pre">Channel.N4NHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4NP"><code class="docutils literal notranslate"><span class="pre">Channel.N4NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4NPAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N4NPAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N4NT"><code class="docutils literal notranslate"><span class="pre">Channel.N4NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5N"><code class="docutils literal notranslate"><span class="pre">Channel.N5N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5N2P"><code class="docutils literal notranslate"><span class="pre">Channel.N5N2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N5NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5ND"><code class="docutils literal notranslate"><span class="pre">Channel.N5ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5NP"><code class="docutils literal notranslate"><span class="pre">Channel.N5NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N5NT"><code class="docutils literal notranslate"><span class="pre">Channel.N5NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N6N"><code class="docutils literal notranslate"><span class="pre">Channel.N6N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N6NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N6NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N6ND"><code class="docutils literal notranslate"><span class="pre">Channel.N6ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N6NP"><code class="docutils literal notranslate"><span class="pre">Channel.N6NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N6NT"><code class="docutils literal notranslate"><span class="pre">Channel.N6NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N7N"><code class="docutils literal notranslate"><span class="pre">Channel.N7N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N7NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.N7NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N7NP"><code class="docutils literal notranslate"><span class="pre">Channel.N7NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.N8N"><code class="docutils literal notranslate"><span class="pre">Channel.N8N</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NAnything"><code class="docutils literal notranslate"><span class="pre">Channel.NAnything</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.ND"><code class="docutils literal notranslate"><span class="pre">Channel.ND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.ND2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.ND2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NDAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NDAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NDHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NDHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NDT"><code class="docutils literal notranslate"><span class="pre">Channel.NDT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NElastic"><code class="docutils literal notranslate"><span class="pre">Channel.NElastic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NFission"><code class="docutils literal notranslate"><span class="pre">Channel.NFission</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NGamma"><code class="docutils literal notranslate"><span class="pre">Channel.NGamma</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NHe3Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NHe3Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NHeating"><code class="docutils literal notranslate"><span class="pre">Channel.NHeating</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NInelastic"><code class="docutils literal notranslate"><span class="pre">Channel.NInelastic</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NN2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NN2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NN2P"><code class="docutils literal notranslate"><span class="pre">Channel.NN2P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NN3Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NN3Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NN3P"><code class="docutils literal notranslate"><span class="pre">Channel.NN3P</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NNAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NND"><code class="docutils literal notranslate"><span class="pre">Channel.NND</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NND2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NND2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNDAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NNDAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNDHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NNDHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNDT"><code class="docutils literal notranslate"><span class="pre">Channel.NNDT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NNHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNP"><code class="docutils literal notranslate"><span class="pre">Channel.NNP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNPAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NNPAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNPD"><code class="docutils literal notranslate"><span class="pre">Channel.NNPD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNPHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NNPHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNPT"><code class="docutils literal notranslate"><span class="pre">Channel.NNPT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNT"><code class="docutils literal notranslate"><span class="pre">Channel.NNT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNT2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NNT2Alpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNTAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NNTAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NNTHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NNTHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NP"><code class="docutils literal notranslate"><span class="pre">Channel.NP</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NPAlpha"><code class="docutils literal notranslate"><span class="pre">Channel.NPAlpha</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NPD"><code class="docutils literal notranslate"><span class="pre">Channel.NPD</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NPHe3"><code class="docutils literal notranslate"><span class="pre">Channel.NPHe3</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NPT"><code class="docutils literal notranslate"><span class="pre">Channel.NPT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NT"><code class="docutils literal notranslate"><span class="pre">Channel.NT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.Channel.NT2Alpha"><code class="docutils literal notranslate"><span class="pre">Channel.NT2Alpha</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.channel.ReactionChannel"><code class="docutils literal notranslate"><span class="pre">ReactionChannel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.deserialize"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.deserialize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.emitted"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.emitted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.residual"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.residual()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.serialize"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.serialize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.emitted_nuclei"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.emitted_nuclei</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.has_unique_residual"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.has_unique_residual</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.channel.ReactionChannel.ser_identifier"><code class="docutils literal notranslate"><span class="pre">ReactionChannel.ser_identifier</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-reactions.reaction">Reactions and Branches</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.reaction.IllegalReactionCombination"><code class="docutils literal notranslate"><span class="pre">IllegalReactionCombination</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.reaction.Reaction"><code class="docutils literal notranslate"><span class="pre">Reaction</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.Reaction.branch"><code class="docutils literal notranslate"><span class="pre">Reaction.branch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.Reaction.products"><code class="docutils literal notranslate"><span class="pre">Reaction.products()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.reaction.ReactionBranch"><code class="docutils literal notranslate"><span class="pre">ReactionBranch</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionBranch.branch"><code class="docutils literal notranslate"><span class="pre">ReactionBranch.branch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionBranch.products"><code class="docutils literal notranslate"><span class="pre">ReactionBranch.products()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.reaction.ReactionLike"><code class="docutils literal notranslate"><span class="pre">ReactionLike</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.branch"><code class="docutils literal notranslate"><span class="pre">ReactionLike.branch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.products"><code class="docutils literal notranslate"><span class="pre">ReactionLike.products()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.energy"><code class="docutils literal notranslate"><span class="pre">ReactionLike.energy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.energy_err"><code class="docutils literal notranslate"><span class="pre">ReactionLike.energy_err</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.label"><code class="docutils literal notranslate"><span class="pre">ReactionLike.label</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.nu"><code class="docutils literal notranslate"><span class="pre">ReactionLike.nu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction.ReactionLike.parent"><code class="docutils literal notranslate"><span class="pre">ReactionLike.parent</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-reactions.production">Production Reactions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.production.ProductionReaction"><code class="docutils literal notranslate"><span class="pre">ProductionReaction</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.branch"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.branch()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.includes"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.includes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.products"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.products()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.yield_of"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.yield_of()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.energy"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.energy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.energy_err"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.energy_err</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.production.ProductionReaction.nu"><code class="docutils literal notranslate"><span class="pre">ProductionReaction.nu</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-reactions.reaction_rate">Reaction Rates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate"><code class="docutils literal notranslate"><span class="pre">ReactionRate</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.expand"><code class="docutils literal notranslate"><span class="pre">ReactionRate.expand()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.energy"><code class="docutils literal notranslate"><span class="pre">ReactionRate.energy</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.label"><code class="docutils literal notranslate"><span class="pre">ReactionRate.label</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.nu"><code class="docutils literal notranslate"><span class="pre">ReactionRate.nu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.parent"><code class="docutils literal notranslate"><span class="pre">ReactionRate.parent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reactions.reaction_rate.ReactionRate.product"><code class="docutils literal notranslate"><span class="pre">ReactionRate.product</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tests.html">Tests</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Reactions</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reference Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/reactions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-reactions">
+<span id="reference-guide"></span><h1>Reference Guide<a class="headerlink" href="#module-reactions" title="Link to this heading"></a></h1>
+<p>Nuclear reactions: channels, reactions on a parent, their branches, production reactions and rates.</p>
+<ul class="simple">
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionChannel</span></code> / <code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code> - the general kind of a reaction, e.g. (n,2n).</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code> - a channel acting on a parent nucleus, without a specific product.</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionBranch</span></code> - a reaction producing one specific product.</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductionReaction</span></code> - every reaction on a parent that yields a given nucleus.</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionRate</span></code> - the rate of any of the above in a component.</p></li>
+</ul>
+<section id="module-reactions.channel">
+<span id="channels"></span><h2>Channels<a class="headerlink" href="#module-reactions.channel" title="Link to this heading"></a></h2>
+<p>Reaction channels: the general kind of a reaction, independent of any parent nucleus.</p>
+<p>A channel says what comes in and what goes out, e.g. (n,2n): a neutron is absorbed and two neutrons
+are emitted. Applying a channel to a parent nucleus is a <a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">reactions.reaction.Reaction</span></code></a>.</p>
+<p>The <a class="reference internal" href="#reactions.channel.Channel" title="reactions.channel.Channel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code></a> enum is the catalog of known channels and the single place they are defined.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="reactions.channel.NoUniqueResidualError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NoUniqueResidualError</span></span><a class="reference internal" href="_modules/reactions/channel.html#NoUniqueResidualError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.NoUniqueResidualError" title="Link to this definition"></a></dt>
+<dd><p>Raised when asking for the residual nucleus of a channel that has no single residual (e.g. fission).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.channel.Channel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/channel.html#Channel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.Channel" title="Link to this definition"></a></dt>
+<dd><p>Catalog of known reaction channels.</p>
+<p>Each member is a <a class="reference internal" href="#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionChannel</span></code></a>. Values are
+<code class="docutils literal notranslate"><span class="pre">(label,</span> <span class="pre">ejectiles[,</span> <span class="pre">projectile,</span> <span class="pre">residual_state])</span></code>. Channels whose outcome isn’t determined
+by the channel (fission, heating, …) are built with <code class="xref py py-func docutils literal notranslate"><span class="pre">_unknown_outcome()</span></code>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fe56</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="o">.</span><span class="n">residual</span><span class="p">(</span><span class="n">Fe56</span><span class="p">)</span>
+<span class="go">Fe55</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="o">.</span><span class="n">emitted</span><span class="p">(</span><span class="n">ZAID</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="go">1</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2Alpha">
+<span class="sig-name descname"><span class="pre">N2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2N">
+<span class="sig-name descname"><span class="pre">N2N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2n)',</span> <span class="pre">{n:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2N2Alpha">
+<span class="sig-name descname"><span class="pre">N2N2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2n2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">n:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2N2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2N2P">
+<span class="sig-name descname"><span class="pre">N2N2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2n2p)',</span> <span class="pre">{n:</span> <span class="pre">2,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2N2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2NAlpha">
+<span class="sig-name descname"><span class="pre">N2NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2ND">
+<span class="sig-name descname"><span class="pre">N2ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2NHe3">
+<span class="sig-name descname"><span class="pre">N2NHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2nHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2NHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2NP">
+<span class="sig-name descname"><span class="pre">N2NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2np)',</span> <span class="pre">{n:</span> <span class="pre">2,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2NPAlpha">
+<span class="sig-name descname"><span class="pre">N2NPAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2np\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">2,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2NPAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2NT">
+<span class="sig-name descname"><span class="pre">N2NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2nt)',</span> <span class="pre">{n:</span> <span class="pre">2,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N2P">
+<span class="sig-name descname"><span class="pre">N2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,2p)',</span> <span class="pre">{p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3Alpha">
+<span class="sig-name descname"><span class="pre">N3Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3N">
+<span class="sig-name descname"><span class="pre">N3N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3n)',</span> <span class="pre">{n:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3N2Alpha">
+<span class="sig-name descname"><span class="pre">N3N2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3n2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">n:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3N2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3N2P">
+<span class="sig-name descname"><span class="pre">N3N2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3n2p)',</span> <span class="pre">{n:</span> <span class="pre">3,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3N2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3N2PAlpha">
+<span class="sig-name descname"><span class="pre">N3N2PAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3n2p\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">3,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3N2PAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3NAlpha">
+<span class="sig-name descname"><span class="pre">N3NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3ND">
+<span class="sig-name descname"><span class="pre">N3ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3NHe3">
+<span class="sig-name descname"><span class="pre">N3NHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3nHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3NHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3NP">
+<span class="sig-name descname"><span class="pre">N3NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3np)',</span> <span class="pre">{n:</span> <span class="pre">3,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3NPAlpha">
+<span class="sig-name descname"><span class="pre">N3NPAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3np\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">3,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3NPAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3NT">
+<span class="sig-name descname"><span class="pre">N3NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3nt)',</span> <span class="pre">{n:</span> <span class="pre">3,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N3P">
+<span class="sig-name descname"><span class="pre">N3P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,3p)',</span> <span class="pre">{p:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.N3P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4N">
+<span class="sig-name descname"><span class="pre">N4N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4n)',</span> <span class="pre">{n:</span> <span class="pre">4})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4N2Alpha">
+<span class="sig-name descname"><span class="pre">N4N2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4n2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">n:</span> <span class="pre">4})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4N2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4N2P">
+<span class="sig-name descname"><span class="pre">N4N2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4n2p)',</span> <span class="pre">{n:</span> <span class="pre">4,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4N2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4NAlpha">
+<span class="sig-name descname"><span class="pre">N4NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">4})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4ND">
+<span class="sig-name descname"><span class="pre">N4ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">4})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4NHe3">
+<span class="sig-name descname"><span class="pre">N4NHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4nHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">4})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4NHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4NP">
+<span class="sig-name descname"><span class="pre">N4NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4np)',</span> <span class="pre">{n:</span> <span class="pre">4,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4NPAlpha">
+<span class="sig-name descname"><span class="pre">N4NPAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4np\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">4,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4NPAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N4NT">
+<span class="sig-name descname"><span class="pre">N4NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,4nt)',</span> <span class="pre">{n:</span> <span class="pre">4,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N4NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5N">
+<span class="sig-name descname"><span class="pre">N5N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5n)',</span> <span class="pre">{n:</span> <span class="pre">5})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5N2P">
+<span class="sig-name descname"><span class="pre">N5N2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5n2p)',</span> <span class="pre">{n:</span> <span class="pre">5,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5N2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5NAlpha">
+<span class="sig-name descname"><span class="pre">N5NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">5})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5ND">
+<span class="sig-name descname"><span class="pre">N5ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">5})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5NP">
+<span class="sig-name descname"><span class="pre">N5NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5np)',</span> <span class="pre">{n:</span> <span class="pre">5,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N5NT">
+<span class="sig-name descname"><span class="pre">N5NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,5nt)',</span> <span class="pre">{n:</span> <span class="pre">5,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N5NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N6N">
+<span class="sig-name descname"><span class="pre">N6N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,6n)',</span> <span class="pre">{n:</span> <span class="pre">6})</span></span><a class="headerlink" href="#reactions.channel.Channel.N6N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N6NAlpha">
+<span class="sig-name descname"><span class="pre">N6NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,6n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">6})</span></span><a class="headerlink" href="#reactions.channel.Channel.N6NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N6ND">
+<span class="sig-name descname"><span class="pre">N6ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,6nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">6})</span></span><a class="headerlink" href="#reactions.channel.Channel.N6ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N6NP">
+<span class="sig-name descname"><span class="pre">N6NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,6np)',</span> <span class="pre">{n:</span> <span class="pre">6,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N6NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N6NT">
+<span class="sig-name descname"><span class="pre">N6NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,6nt)',</span> <span class="pre">{n:</span> <span class="pre">6,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N6NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N7N">
+<span class="sig-name descname"><span class="pre">N7N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,7n)',</span> <span class="pre">{n:</span> <span class="pre">7})</span></span><a class="headerlink" href="#reactions.channel.Channel.N7N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N7NAlpha">
+<span class="sig-name descname"><span class="pre">N7NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,7n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">7})</span></span><a class="headerlink" href="#reactions.channel.Channel.N7NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N7NP">
+<span class="sig-name descname"><span class="pre">N7NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,7np)',</span> <span class="pre">{n:</span> <span class="pre">7,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.N7NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.N8N">
+<span class="sig-name descname"><span class="pre">N8N</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,8n)',</span> <span class="pre">{n:</span> <span class="pre">8})</span></span><a class="headerlink" href="#reactions.channel.Channel.N8N" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NAlpha">
+<span class="sig-name descname"><span class="pre">NAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NAnything">
+<span class="sig-name descname"><span class="pre">NAnything</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,anything)',</span> <span class="pre">{},</span> <span class="pre">n,</span> <span class="pre">None)</span></span><a class="headerlink" href="#reactions.channel.Channel.NAnything" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.ND">
+<span class="sig-name descname"><span class="pre">ND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,d)',</span> <span class="pre">{d:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.ND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.ND2Alpha">
+<span class="sig-name descname"><span class="pre">ND2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,d2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">d:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.ND2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NDAlpha">
+<span class="sig-name descname"><span class="pre">NDAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,d\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">d:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NDAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NDHe3">
+<span class="sig-name descname"><span class="pre">NDHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,dHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">d:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NDHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NDT">
+<span class="sig-name descname"><span class="pre">NDT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,dt)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NDT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NElastic">
+<span class="sig-name descname"><span class="pre">NElastic</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n)',</span> <span class="pre">{n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NElastic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NFission">
+<span class="sig-name descname"><span class="pre">NFission</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,f)',</span> <span class="pre">{},</span> <span class="pre">n,</span> <span class="pre">None)</span></span><a class="headerlink" href="#reactions.channel.Channel.NFission" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NGamma">
+<span class="sig-name descname"><span class="pre">NGamma</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,\\gamma)',</span> <span class="pre">{$\gamma$:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NGamma" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NHe3">
+<span class="sig-name descname"><span class="pre">NHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,He3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NHe3Alpha">
+<span class="sig-name descname"><span class="pre">NHe3Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,He3\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">$^{3}He$:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NHe3Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NHeating">
+<span class="sig-name descname"><span class="pre">NHeating</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,heat)',</span> <span class="pre">{},</span> <span class="pre">n,</span> <span class="pre">None)</span></span><a class="headerlink" href="#reactions.channel.Channel.NHeating" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NInelastic">
+<span class="sig-name descname"><span class="pre">NInelastic</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(&quot;(n,n')&quot;,</span> <span class="pre">{$\gamma$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NInelastic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NN2Alpha">
+<span class="sig-name descname"><span class="pre">NN2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NN2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NN2P">
+<span class="sig-name descname"><span class="pre">NN2P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n2p)',</span> <span class="pre">{n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">2})</span></span><a class="headerlink" href="#reactions.channel.Channel.NN2P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NN3Alpha">
+<span class="sig-name descname"><span class="pre">NN3Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n3\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">3,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NN3Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NN3P">
+<span class="sig-name descname"><span class="pre">NN3P</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n3p)',</span> <span class="pre">{n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">3})</span></span><a class="headerlink" href="#reactions.channel.Channel.NN3P" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNAlpha">
+<span class="sig-name descname"><span class="pre">NNAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,n\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NND">
+<span class="sig-name descname"><span class="pre">NND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NND" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NND2Alpha">
+<span class="sig-name descname"><span class="pre">NND2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nd2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NND2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNDAlpha">
+<span class="sig-name descname"><span class="pre">NNDAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nd\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNDAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNDHe3">
+<span class="sig-name descname"><span class="pre">NNDHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,ndHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNDHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNDT">
+<span class="sig-name descname"><span class="pre">NNDT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,ndt)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNDT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNHe3">
+<span class="sig-name descname"><span class="pre">NNHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNP">
+<span class="sig-name descname"><span class="pre">NNP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,np)',</span> <span class="pre">{n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNPAlpha">
+<span class="sig-name descname"><span class="pre">NNPAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,np\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNPAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNPD">
+<span class="sig-name descname"><span class="pre">NNPD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,npd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNPD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNPHe3">
+<span class="sig-name descname"><span class="pre">NNPHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,npHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNPHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNPT">
+<span class="sig-name descname"><span class="pre">NNPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,npt)',</span> <span class="pre">{n:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNPT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNT">
+<span class="sig-name descname"><span class="pre">NNT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nt)',</span> <span class="pre">{n:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNT2Alpha">
+<span class="sig-name descname"><span class="pre">NNT2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nt2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNT2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNTAlpha">
+<span class="sig-name descname"><span class="pre">NNTAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,nt\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNTAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NNTHe3">
+<span class="sig-name descname"><span class="pre">NNTHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,ntHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">n:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NNTHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NP">
+<span class="sig-name descname"><span class="pre">NP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,p)',</span> <span class="pre">{p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NP" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NPAlpha">
+<span class="sig-name descname"><span class="pre">NPAlpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,p\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NPAlpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NPD">
+<span class="sig-name descname"><span class="pre">NPD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,pd)',</span> <span class="pre">{d:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NPD" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NPHe3">
+<span class="sig-name descname"><span class="pre">NPHe3</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,pHe3)',</span> <span class="pre">{$^{3}He$:</span> <span class="pre">1,</span> <span class="pre">p:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NPHe3" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NPT">
+<span class="sig-name descname"><span class="pre">NPT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,pt)',</span> <span class="pre">{p:</span> <span class="pre">1,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NPT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NT">
+<span class="sig-name descname"><span class="pre">NT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,t)',</span> <span class="pre">{t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NT" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.Channel.NT2Alpha">
+<span class="sig-name descname"><span class="pre">NT2Alpha</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('(n,t2\\alpha)',</span> <span class="pre">{$\alpha$:</span> <span class="pre">2,</span> <span class="pre">t:</span> <span class="pre">1})</span></span><a class="headerlink" href="#reactions.channel.Channel.NT2Alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReactionChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ejectiles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">Particle</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projectile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Particle</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">residual_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/channel.html#ReactionChannel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.ReactionChannel" title="Link to this definition"></a></dt>
+<dd><p>The general kind of a reaction, e.g. “(n,2n)” or “(n,fission)”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>label</strong> (<em>str</em>) – How the channel is written, e.g. <code class="docutils literal notranslate"><span class="pre">(n,2n)</span></code>.</p></li>
+<li><p><strong>ejectiles</strong> (<em>Mapping</em><em>[</em><em>Particle</em><em>, </em><em>int</em><em>]</em>) – Emitted particles and how many of each are emitted per event.</p></li>
+<li><p><strong>projectile</strong> (<em>Particle</em>) – The particle inducing the reaction.</p></li>
+<li><p><strong>residual_state</strong> (<em>int</em><em> or </em><em>None</em>) – Isomeric state of the residual nucleus (0 is the ground state), or None when the channel has
+no single residual nucleus, as in fission, whose products vary.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.deserialize">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deserialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="reference internal" href="_modules/reactions/channel.html#ReactionChannel.deserialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.ReactionChannel.deserialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.emitted">
+<span class="sig-name descname"><span class="pre">emitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nucleus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="_modules/reactions/channel.html#ReactionChannel.emitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.ReactionChannel.emitted" title="Link to this definition"></a></dt>
+<dd><p>How many of the given (ground-state) nucleus this channel emits per event.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.residual">
+<span class="sig-name descname"><span class="pre">residual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ZAID</span></span></span><a class="reference internal" href="_modules/reactions/channel.html#ReactionChannel.residual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.ReactionChannel.residual" title="Link to this definition"></a></dt>
+<dd><p>The nucleus left behind when this channel acts on <code class="docutils literal notranslate"><span class="pre">parent</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#reactions.channel.NoUniqueResidualError" title="reactions.channel.NoUniqueResidualError"><strong>NoUniqueResidualError</strong></a> – If the channel has no single residual, as in fission.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.serialize">
+<span class="sig-name descname"><span class="pre">serialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/channel.html#ReactionChannel.serialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.channel.ReactionChannel.serialize" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.emitted_nuclei">
+<span class="sig-name descname"><span class="pre">emitted_nuclei</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">FrozenMap</span><span class="p"><span class="pre">[</span></span><span class="pre">ZAID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#reactions.channel.ReactionChannel.emitted_nuclei" title="Link to this definition"></a></dt>
+<dd><p>Emitted particles that are nuclei, keyed by their ground-state ZAID (a proton counts as H1).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.has_unique_residual">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_unique_residual</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#reactions.channel.ReactionChannel.has_unique_residual" title="Link to this definition"></a></dt>
+<dd><p>Whether the residual nucleus follows from the particle balance (False for e.g. fission).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="reactions.channel.ReactionChannel.ser_identifier">
+<span class="sig-name descname"><span class="pre">ser_identifier</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ReactionChannel'</span></span><a class="headerlink" href="#reactions.channel.ReactionChannel.ser_identifier" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-reactions.reaction">
+<span id="reactions-and-branches"></span><h2>Reactions and Branches<a class="headerlink" href="#module-reactions.reaction" title="Link to this heading"></a></h2>
+<p>Reactions on a specific parent nucleus.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code></a> - a channel acting on a parent, with its per-event data (energy, nu) and,
+optionally, the known branching into products. It has no single product.</p></li>
+<li><p><a class="reference internal" href="#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionBranch</span></code></a> - one outcome of a <a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code></a>: the reaction plus one product nucleus.</p></li>
+<li><p><a class="reference internal" href="#reactions.reaction.ReactionLike" title="reactions.reaction.ReactionLike"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionLike</span></code></a> - the interface shared by these and by
+<a class="reference internal" href="#reactions.production.ProductionReaction" title="reactions.production.ProductionReaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">reactions.production.ProductionReaction</span></code></a>.</p></li>
+</ul>
+<p>Equal reactions are always the same object (see <code class="xref py py-mod docutils literal notranslate"><span class="pre">reactions._interning</span></code>), so they are cheap to
+create repeatedly.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="reactions.reaction.IllegalReactionCombination">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">IllegalReactionCombination</span></span><a class="reference internal" href="_modules/reactions/reaction.html#IllegalReactionCombination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.IllegalReactionCombination" title="Link to this definition"></a></dt>
+<dd><p>Raised when reactions or products that can’t go together are combined.</p>
+<p>For example: a branch to a product missing from the reaction’s branching data, asking a
+single-product definition for another product, or asking a production reaction for the
+yield of a reaction on another parent or projectile.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.reaction.Reaction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Reaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><span class="pre">ReactionChannel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">branching</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">float]</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">energy_err</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/reaction.html#Reaction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.Reaction" title="Link to this definition"></a></dt>
+<dd><p>A reaction channel acting on a specific parent nucleus, without a specific product.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> (<em>ZAID</em>) – The nucleus the reaction acts on.</p></li>
+<li><p><strong>channel</strong> (<a class="reference internal" href="#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><em>ReactionChannel</em></a>) – What kind of reaction this is.</p></li>
+<li><p><strong>branching</strong> (<em>Mapping</em><em>[</em><em>ZAID</em><em>, </em><em>float</em><em>]</em><em>, </em><em>optional</em>) – Known products and their branching values, exactly as given by the data. Values need not
+sum to 1 (fission yields sum to about 2). Empty means no branching data, in which case
+<a class="reference internal" href="#reactions.reaction.Reaction.products" title="reactions.reaction.Reaction.products"><code class="xref py py-meth docutils literal notranslate"><span class="pre">products()</span></code></a> follows from the channel.</p></li>
+<li><p><strong>energy</strong> (<em>float</em><em>, </em><em>optional</em>) – Energy released per event, in eV.</p></li>
+<li><p><strong>energy_err</strong> (<em>float</em><em>, </em><em>optional</em>) – Uncertainty of the energy, in eV.</p></li>
+<li><p><strong>nu</strong> (<em>float</em><em>, </em><em>optional</em>) – Mean number of neutrons emitted per event.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">,</span> <span class="n">Xe135</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">reactions.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Channel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">,</span> <span class="n">Xe135</span><span class="p">:</span> <span class="mf">0.002</span><span class="p">},</span> <span class="n">energy</span><span class="o">=</span><span class="mf">200e6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span>
+<span class="go">U235(n,f)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span><span class="o">.</span><span class="n">products</span><span class="p">()[</span><span class="n">I135</span><span class="p">]</span>
+<span class="go">0.06</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">dict</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">)</span><span class="o">.</span><span class="n">products</span><span class="p">())</span>
+<span class="go">{}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">r</span> <span class="ow">is</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">Xe135</span><span class="p">:</span> <span class="mf">0.002</span><span class="p">,</span> <span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">},</span> <span class="n">energy</span><span class="o">=</span><span class="mf">200e6</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.Reaction.branch">
+<span class="sig-name descname"><span class="pre">branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><span class="pre">ReactionBranch</span></a></span></span><a class="reference internal" href="_modules/reactions/reaction.html#Reaction.branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.Reaction.branch" title="Link to this definition"></a></dt>
+<dd><p>This reaction restricted to producing <code class="docutils literal notranslate"><span class="pre">product</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.Reaction.products">
+<span class="sig-name descname"><span class="pre">products</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">ZAID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/reaction.html#Reaction.products"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.Reaction.products" title="Link to this definition"></a></dt>
+<dd><p>The nuclei produced per event.</p>
+<p>With branching data, exactly the branching data: nothing else is added. Without it, the
+emitted nuclei plus the residual nucleus; or nothing, if the channel has no single residual
+(e.g. fission), since then the outcome is unknown.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionBranch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReactionBranch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reaction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><span class="pre">Reaction</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionBranch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionBranch" title="Link to this definition"></a></dt>
+<dd><p>One outcome of a <a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code></a>: the reaction producing a specific product.</p>
+<p>A branch is a definition, e.g. “U235(n,gamma) producing U236”; it has no rate of its own.
+A rate of it (see <a class="reference internal" href="#reactions.reaction_rate.ReactionRate" title="reactions.reaction_rate.ReactionRate"><code class="xref py py-class docutils literal notranslate"><span class="pre">reactions.reaction_rate.ReactionRate</span></code></a>) is the production rate of
+<code class="docutils literal notranslate"><span class="pre">product</span></code> through <code class="docutils literal notranslate"><span class="pre">reaction</span></code>. If the reaction has branching data, the product must be one
+of its entries.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">H1</span><span class="p">,</span> <span class="n">H2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">reactions.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Channel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">H1</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">)</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="o">.</span><span class="n">residual</span><span class="p">(</span><span class="n">H1</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">product</span> <span class="o">==</span> <span class="n">H2</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="p">{</span><span class="n">H2</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+<span class="go">(H1(n,\gamma)H2, True, True)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionBranch.branch">
+<span class="sig-name descname"><span class="pre">branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionBranch.branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionBranch.branch" title="Link to this definition"></a></dt>
+<dd><p>This branch itself, if <code class="docutils literal notranslate"><span class="pre">product</span></code> is what it produces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionBranch.products">
+<span class="sig-name descname"><span class="pre">products</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">ZAID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionBranch.products"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionBranch.products" title="Link to this definition"></a></dt>
+<dd><p>Just the product: a rate of this branch is the production rate of its product.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReactionLike</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionLike"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionLike" title="Link to this definition"></a></dt>
+<dd><p>What every reaction-like object provides, so they can be used under a common API.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.branch">
+<span class="sig-name descname"><span class="pre">branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#reactions.reaction.ReactionLike" title="reactions.reaction.ReactionLike"><span class="pre">ReactionLike</span></a></span></span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionLike.branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionLike.branch" title="Link to this definition"></a></dt>
+<dd><p>This reaction restricted to producing <code class="docutils literal notranslate"><span class="pre">product</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.products">
+<span class="sig-name descname"><span class="pre">products</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">ZAID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/reaction.html#ReactionLike.products"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction.ReactionLike.products" title="Link to this definition"></a></dt>
+<dd><p>The nuclei produced per unit of this reaction’s rate. May be empty.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.energy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.reaction.ReactionLike.energy" title="Link to this definition"></a></dt>
+<dd><p>Energy released per event, in eV.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.energy_err">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">energy_err</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.reaction.ReactionLike.energy_err" title="Link to this definition"></a></dt>
+<dd><p>Uncertainty of <a class="reference internal" href="#reactions.reaction.ReactionLike.energy" title="reactions.reaction.ReactionLike.energy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">energy</span></code></a>, in eV.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#reactions.reaction.ReactionLike.label" title="Link to this definition"></a></dt>
+<dd><p>How the reaction kind is written, e.g. <code class="docutils literal notranslate"><span class="pre">(n,2n)</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.nu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.reaction.ReactionLike.nu" title="Link to this definition"></a></dt>
+<dd><p>Mean number of neutrons emitted per event.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction.ReactionLike.parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ZAID</span></span><a class="headerlink" href="#reactions.reaction.ReactionLike.parent" title="Link to this definition"></a></dt>
+<dd><p>The nucleus the reaction acts on.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-reactions.production">
+<span id="production-reactions"></span><h2>Production Reactions<a class="headerlink" href="#module-reactions.production" title="Link to this heading"></a></h2>
+<p>Production reactions: everything on a parent that yields a given nucleus.</p>
+<p>A <a class="reference internal" href="#reactions.production.ProductionReaction" title="reactions.production.ProductionReaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductionReaction</span></code></a> such as “(n,p_tot) on Fe56” stands for the aggregate of all reactions on
+the parent that produce the product, whether it is emitted (a proton from (n,p), (n,np), …) or left
+behind as the residual or a branch product.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProductionReaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projectile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Particle</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/production.html#ProductionReaction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.production.ProductionReaction" title="Link to this definition"></a></dt>
+<dd><p>All reactions induced by <code class="docutils literal notranslate"><span class="pre">projectile</span></code> on <code class="docutils literal notranslate"><span class="pre">parent</span></code> that yield <code class="docutils literal notranslate"><span class="pre">product</span></code>.</p>
+<p>It has no per-event energy or neutron yield of its own: <a class="reference internal" href="#reactions.production.ProductionReaction.energy" title="reactions.production.ProductionReaction.energy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">energy</span></code></a>, <a class="reference internal" href="#reactions.production.ProductionReaction.energy_err" title="reactions.production.ProductionReaction.energy_err"><code class="xref py py-attr docutils literal notranslate"><span class="pre">energy_err</span></code></a> and
+<a class="reference internal" href="#reactions.production.ProductionReaction.nu" title="reactions.production.ProductionReaction.nu"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nu</span></code></a> are 0.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">reactions.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">Channel</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span>
+<span class="go">Fe56(n,H1_tot)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="p">)),</span> <span class="n">p</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2P</span><span class="p">))</span>
+<span class="go">(1, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">p</span><span class="o">.</span><span class="n">includes</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="p">))</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.branch">
+<span class="sig-name descname"><span class="pre">branch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ZAID</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Self</span></span></span><a class="reference internal" href="_modules/reactions/production.html#ProductionReaction.branch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.production.ProductionReaction.branch" title="Link to this definition"></a></dt>
+<dd><p>This production reaction itself, if <code class="docutils literal notranslate"><span class="pre">product</span></code> is what it produces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.includes">
+<span class="sig-name descname"><span class="pre">includes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reaction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><span class="pre">ReactionChannel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><span class="pre">Reaction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><span class="pre">ReactionBranch</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/reactions/production.html#ProductionReaction.includes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.production.ProductionReaction.includes" title="Link to this definition"></a></dt>
+<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">reaction</span></code> contributes to this production. False for another parent or projectile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.products">
+<span class="sig-name descname"><span class="pre">products</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">ZAID</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/production.html#ProductionReaction.products"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.production.ProductionReaction.products" title="Link to this definition"></a></dt>
+<dd><p>Just the product: a rate of this production reaction is the production rate of its product.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.yield_of">
+<span class="sig-name descname"><span class="pre">yield_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reaction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><span class="pre">ReactionChannel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><span class="pre">Reaction</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><span class="pre">ReactionBranch</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/reactions/production.html#ProductionReaction.yield_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.production.ProductionReaction.yield_of" title="Link to this definition"></a></dt>
+<dd><p>How many <code class="docutils literal notranslate"><span class="pre">product</span></code> nuclei a rate of <code class="docutils literal notranslate"><span class="pre">reaction</span></code> contributes per unit of that rate.</p>
+<p>That is the product’s entry in <code class="docutils literal notranslate"><span class="pre">reaction.products()</span></code>: given branching data counts as is,
+and a branch counts 1 if it produces the product.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#reactions.reaction.IllegalReactionCombination" title="reactions.reaction.IllegalReactionCombination"><strong>IllegalReactionCombination</strong></a> – Reactions on another parent, or induced by another projectile.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.energy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.production.ProductionReaction.energy" title="Link to this definition"></a></dt>
+<dd><p>an aggregate over many reactions has no per-event energy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Always 0</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.energy_err">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">energy_err</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.production.ProductionReaction.energy_err" title="Link to this definition"></a></dt>
+<dd><p>Always 0, see <a class="reference internal" href="#reactions.production.ProductionReaction.energy" title="reactions.production.ProductionReaction.energy"><code class="xref py py-attr docutils literal notranslate"><span class="pre">energy</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.production.ProductionReaction.nu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.production.ProductionReaction.nu" title="Link to this definition"></a></dt>
+<dd><p>an aggregate over many reactions has no per-event neutron yield.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Always 0</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-reactions.reaction_rate">
+<span id="reaction-rates"></span><h2>Reaction Rates<a class="headerlink" href="#module-reactions.reaction_rate" title="Link to this heading"></a></h2>
+<p>Module for defining common ways to report reaction rates.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReactionRate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">component</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#reactions.reaction.ReactionLike" title="reactions.reaction.ReactionLike"><span class="pre">ReactionLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/reactions/reaction_rate.html#ReactionRate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction_rate.ReactionRate" title="Link to this definition"></a></dt>
+<dd><p>The rate of a reaction in a component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>component</strong> (<em>str</em>) – Structural name for the component this reaction happens in.</p></li>
+<li><p><strong>reaction</strong> (<a class="reference internal" href="#reactions.reaction.ReactionLike" title="reactions.reaction.ReactionLike"><em>ReactionLike</em></a>) – The reaction measured.</p></li>
+<li><p><strong>mean</strong> (<em>float</em>) – Average reaction rate in the component, in 1/(s*cm^3).</p></li>
+<li><p><strong>std</strong> (<em>float</em>) – Absolute error of the mean. For now, best assumed to be a 1-sigma standard deviation of a
+normally distributed result.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.expand">
+<span class="sig-name descname"><span class="pre">expand</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#reactions.reaction_rate.ReactionRate" title="reactions.reaction_rate.ReactionRate"><span class="pre">ReactionRate</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/reactions/reaction_rate.html#ReactionRate.expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.expand" title="Link to this definition"></a></dt>
+<dd><p>This rate split into one rate per product of the reaction.</p>
+<p>Each yielded rate is of <code class="docutils literal notranslate"><span class="pre">reaction.branch(product)</span></code>, scaled by the product’s amount, so it is
+the production rate of that product from the parent. A rate of a branch or of a production
+reaction yields itself, and a reaction with no products yields nothing.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.energy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">energy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.energy" title="Link to this definition"></a></dt>
+<dd><p>Energy released per event, in eV.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.label">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.label" title="Link to this definition"></a></dt>
+<dd><p>How the reaction kind is written, e.g. <code class="docutils literal notranslate"><span class="pre">(n,2n)</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.nu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">nu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.nu" title="Link to this definition"></a></dt>
+<dd><p>Mean number of neutrons emitted per event.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.parent">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ZAID</span></span><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.parent" title="Link to this definition"></a></dt>
+<dd><p>The parent nucleus of the reaction.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="reactions.reaction_rate.ReactionRate.product">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">product</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ZAID</span></span><a class="headerlink" href="#reactions.reaction_rate.ReactionRate.product" title="Link to this definition"></a></dt>
+<dd><p>The product of the reaction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>AttributeError</strong> – If the reaction has no single product (a <a class="reference internal" href="#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">reactions.reaction.Reaction</span></code></a>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Welcome to Reactions’s documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tests.html" class="btn btn-neutral float-right" title="Tests" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on Dec 22, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

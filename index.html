@@ -1,0 +1,145 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Reactions’s documentation! &mdash; Reactions  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8a448e45"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Reference Guide" href="reactions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="reactions.html">Reference Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tests.html">Tests</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Reactions</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Welcome to Reactions’s documentation!</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="welcome-to-reactions-s-documentation">
+<h1>Welcome to Reactions’s documentation!<a class="headerlink" href="#welcome-to-reactions-s-documentation" title="Link to this heading"></a></h1>
+<p>This package is used to define nuclear reactions, which are data objects that
+contain information about nuclear reactions, such as fission, (n,2n) and so
+on.</p>
+<p>This package provides four concepts, each with one responsibility:</p>
+<ul class="simple">
+<li><p>A <strong>channel</strong> (<a class="reference internal" href="reactions.html#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionChannel</span></code></a>, catalogued in
+<a class="reference internal" href="reactions.html#reactions.channel.Channel" title="reactions.channel.Channel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code></a>) is the general kind of a reaction, such
+as (n,2n) or fission, independent of any parent.</p></li>
+<li><p>A <strong>reaction</strong> (<a class="reference internal" href="reactions.html#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code></a>) is a channel acting on
+a given parent, such as U235(n,f), with its energy, neutron yield and any
+known branching data. It has no single product.</p></li>
+<li><p>A <strong>branch</strong> (<a class="reference internal" href="reactions.html#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionBranch</span></code></a>) is a reaction
+producing one specific product, such as U235(n,f)I135.</p></li>
+<li><p>A <strong>production reaction</strong> (<a class="reference internal" href="reactions.html#reactions.production.ProductionReaction" title="reactions.production.ProductionReaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductionReaction</span></code></a>)
+is everything on a parent that yields a given nucleus, such as all
+proton-producing reactions on Fe56.</p></li>
+</ul>
+<p>Equal objects are always the same object, so they are cheap to create
+repeatedly.</p>
+<p>If you are looking at this package for anything except to import its classes
+with information you can supply from elsewhere, then you are going beyond
+what we expect this package to be used for.
+We will still gladly help! Contact us by email if you need any assistance.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>Installation is currently available through pip, and we’re working on a conda
+version as we speak (proverbially).</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reactions.html" class="btn btn-neutral float-right" title="Reference Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on Dec 22, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
