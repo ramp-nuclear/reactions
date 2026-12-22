@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>reactions.production &mdash; Reactions  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8a448e45"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reactions.html">Reference Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tests.html">Tests</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Reactions</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">reactions.production</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for reactions.production</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Production reactions: everything on a parent that yields a given nucleus.</span>
+
+<span class="sd">A :class:`ProductionReaction` such as "(n,p_tot) on Fe56" stands for the aggregate of all reactions on</span>
+<span class="sd">the parent that produce the product, whether it is emitted (a proton from (n,p), (n,np), ...) or left</span>
+<span class="sd">behind as the residual or a branch product.</span>
+
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZAID</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._interning</span><span class="w"> </span><span class="kn">import</span> <span class="n">Interned</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._util</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenMap</span><span class="p">,</span> <span class="n">eV</span><span class="p">,</span> <span class="n">zaid_from_int</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.channel</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReactionChannel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Neutron</span><span class="p">,</span> <span class="n">Particle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.reaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">IllegalReactionCombination</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">,</span> <span class="n">ReactionBranch</span><span class="p">,</span> <span class="n">_ByConstructor</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ProductionReaction"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="ProductionReaction">
+<a class="viewcode-back" href="../../reactions.html#reactions.production.ProductionReaction">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProductionReaction</span><span class="p">(</span><span class="n">_ByConstructor</span><span class="p">,</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">Interned</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""All reactions induced by ``projectile`` on ``parent`` that yield ``product``.</span>
+
+<span class="sd">    It has no per-event energy or neutron yield of its own: :attr:`energy`, :attr:`energy_err` and</span>
+<span class="sd">    :attr:`nu` are 0.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from isotopes import Fe56, H1</span>
+<span class="sd">    &gt;&gt;&gt; from reactions.channel import Channel</span>
+<span class="sd">    &gt;&gt;&gt; p = ProductionReaction(Fe56, H1)</span>
+<span class="sd">    &gt;&gt;&gt; p</span>
+<span class="sd">    Fe56(n,H1_tot)</span>
+<span class="sd">    &gt;&gt;&gt; p.yield_of(Reaction(Fe56, Channel.NNP)), p.yield_of(Reaction(Fe56, Channel.N2P))</span>
+<span class="sd">    (1, 2)</span>
+<span class="sd">    &gt;&gt;&gt; p.includes(Reaction(Fe56, Channel.N2N))</span>
+<span class="sd">    False</span>
+
+<span class="sd">    """</span>
+
+    <span class="n">ser_identifier</span> <span class="o">=</span> <span class="s2">"ProductionReaction"</span>
+
+    <span class="n">parent</span><span class="p">:</span> <span class="n">ZAID</span>
+    <span class="n">product</span><span class="p">:</span> <span class="n">ZAID</span>
+    <span class="n">projectile</span><span class="p">:</span> <span class="n">Particle</span> <span class="o">=</span> <span class="n">Neutron</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">energy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">eV</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Always 0: an aggregate over many reactions has no per-event energy."""</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">energy_err</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">eV</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Always 0, see :attr:`energy`."""</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nu</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Always 0: an aggregate over many reactions has no per-event neutron yield."""</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">label</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="si">}</span><span class="s2">_tot)"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mismatches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reaction</span><span class="p">:</span> <span class="n">Reaction</span> <span class="o">|</span> <span class="n">ReactionBranch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">reaction</span><span class="o">.</span><span class="n">parent</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parent mismatch: production=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="si">}</span><span class="s2">, reaction=</span><span class="si">{</span><span class="n">reaction</span><span class="o">.</span><span class="n">parent</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">reaction</span><span class="o">.</span><span class="n">channel</span><span class="o">.</span><span class="n">projectile</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Inducer mismatch: production=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="si">}</span><span class="s2">, reaction=</span><span class="si">{</span><span class="n">reaction</span><span class="o">.</span><span class="n">channel</span><span class="o">.</span><span class="n">projectile</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">problems</span>
+
+<div class="viewcode-block" id="ProductionReaction.yield_of">
+<a class="viewcode-back" href="../../reactions.html#reactions.production.ProductionReaction.yield_of">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">yield_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reaction</span><span class="p">:</span> <span class="n">ReactionChannel</span> <span class="o">|</span> <span class="n">Reaction</span> <span class="o">|</span> <span class="n">ReactionBranch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""How many ``product`` nuclei a rate of ``reaction`` contributes per unit of that rate.</span>
+
+<span class="sd">        That is the product's entry in ``reaction.products()``: given branching data counts as is,</span>
+<span class="sd">        and a branch counts 1 if it produces the product.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        IllegalReactionCombination</span>
+<span class="sd">            Reactions on another parent, or induced by another projectile.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reaction</span><span class="p">,</span> <span class="n">ReactionChannel</span><span class="p">):</span>
+            <span class="n">reaction</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">reaction</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mismatches</span><span class="p">(</span><span class="n">reaction</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">IllegalReactionCombination</span><span class="p">(</span><span class="s2">" and "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">reaction</span><span class="o">.</span><span class="n">products</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ProductionReaction.includes">
+<a class="viewcode-back" href="../../reactions.html#reactions.production.ProductionReaction.includes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">includes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reaction</span><span class="p">:</span> <span class="n">ReactionChannel</span> <span class="o">|</span> <span class="n">Reaction</span> <span class="o">|</span> <span class="n">ReactionBranch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether ``reaction`` contributes to this production. False for another parent or projectile."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reaction</span><span class="p">,</span> <span class="n">ReactionChannel</span><span class="p">):</span>
+            <span class="n">reaction</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">reaction</span><span class="p">)</span>
+        <span class="k">return</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mismatches</span><span class="p">(</span><span class="n">reaction</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">reaction</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="ProductionReaction.products">
+<a class="viewcode-back" href="../../reactions.html#reactions.production.ProductionReaction.products">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">products</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">ZAID</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Just the product: a rate of this production reaction is the production rate of its product."""</span>
+        <span class="k">return</span> <span class="n">FrozenMap</span><span class="p">({</span><span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="ProductionReaction.branch">
+<a class="viewcode-back" href="../../reactions.html#reactions.production.ProductionReaction.branch">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">branch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">product</span><span class="p">:</span> <span class="n">ZAID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""This production reaction itself, if ``product`` is what it produces."""</span>
+        <span class="k">if</span> <span class="n">product</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">IllegalReactionCombination</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> only produces </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="n">product</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="fm">__str__</span> <span class="o">=</span> <span class="fm">__repr__</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">serialize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ser_identifier</span><span class="p">,</span> <span class="p">{</span>
+            <span class="s2">"parent"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">),</span>
+            <span class="s2">"product"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">product</span><span class="p">),</span>
+            <span class="s2">"projectile"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="o">.</span><span class="n">serialize</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="p">}</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deserialize</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Self</span><span class="p">],</span> <span class="n">d</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">_</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">zaid_from_int</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"parent"</span><span class="p">]),</span>
+            <span class="n">zaid_from_int</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"product"</span><span class="p">]),</span>
+            <span class="n">Particle</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"projectile"</span><span class="p">]),</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on Dec 22, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

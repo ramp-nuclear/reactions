@@ -44,7 +44,39 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="reactions.html">Reference Guide</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Tests</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tests</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.gen_iso"><code class="docutils literal notranslate"><span class="pre">gen_iso()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_all_reaction_kinds_follow_the_protocol"><code class="docutils literal notranslate"><span class="pre">test_all_reaction_kinds_follow_the_protocol()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_branch_of_single_product_definitions"><code class="docutils literal notranslate"><span class="pre">test_branch_of_single_product_definitions()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_branch_product_must_be_in_branching_data"><code class="docutils literal notranslate"><span class="pre">test_branch_product_must_be_in_branching_data()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_branch_without_branching_data_can_have_any_product"><code class="docutils literal notranslate"><span class="pre">test_branch_without_branching_data_can_have_any_product()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_branching_values_are_kept_as_given"><code class="docutils literal notranslate"><span class="pre">test_branching_values_are_kept_as_given()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_callers_dict_cannot_change_a_shared_reaction"><code class="docutils literal notranslate"><span class="pre">test_callers_dict_cannot_change_a_shared_reaction()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_channels_without_unique_residual_refuse"><code class="docutils literal notranslate"><span class="pre">test_channels_without_unique_residual_refuse()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_different_reactions_are_not_equal"><code class="docutils literal notranslate"><span class="pre">test_different_reactions_are_not_equal()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_emitted_nuclei_are_keyed_by_zaid"><code class="docutils literal notranslate"><span class="pre">test_emitted_nuclei_are_keyed_by_zaid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_equal_reactions_are_the_same_object"><code class="docutils literal notranslate"><span class="pre">test_equal_reactions_are_the_same_object()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_every_channel_is_neutron_induced_and_has_a_label"><code class="docutils literal notranslate"><span class="pre">test_every_channel_is_neutron_induced_and_has_a_label()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_expand_fission_with_branching_into_scaled_branch_rates"><code class="docutils literal notranslate"><span class="pre">test_expand_fission_with_branching_into_scaled_branch_rates()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_expand_of_branch_or_production_rate_is_itself"><code class="docutils literal notranslate"><span class="pre">test_expand_of_branch_or_production_rate_is_itself()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_expand_of_fission_without_branching_is_empty"><code class="docutils literal notranslate"><span class="pre">test_expand_of_fission_without_branching_is_empty()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_expand_without_branching_gives_residual_and_emitted_nuclei"><code class="docutils literal notranslate"><span class="pre">test_expand_without_branching_gives_residual_and_emitted_nuclei()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_expanded_rates_give_production_without_double_counting"><code class="docutils literal notranslate"><span class="pre">test_expanded_rates_give_production_without_double_counting()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_given_branching_excludes_emitted_particles"><code class="docutils literal notranslate"><span class="pre">test_given_branching_excludes_emitted_particles()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_includes_is_false_for_another_parent"><code class="docutils literal notranslate"><span class="pre">test_includes_is_false_for_another_parent()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_many_rates_share_few_reaction_objects"><code class="docutils literal notranslate"><span class="pre">test_many_rates_share_few_reaction_objects()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_ordinary_channel_has_ground_state_residual"><code class="docutils literal notranslate"><span class="pre">test_ordinary_channel_has_ground_state_residual()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_pickling_returns_the_same_object"><code class="docutils literal notranslate"><span class="pre">test_pickling_returns_the_same_object()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_production_yield_for_specific_examples"><code class="docutils literal notranslate"><span class="pre">test_production_yield_for_specific_examples()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_production_yield_of_branch_counts_only_its_product"><code class="docutils literal notranslate"><span class="pre">test_production_yield_of_branch_counts_only_its_product()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_products_come_from_branching"><code class="docutils literal notranslate"><span class="pre">test_products_come_from_branching()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_products_of_branch_and_production_are_their_product"><code class="docutils literal notranslate"><span class="pre">test_products_of_branch_and_production_are_their_product()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_products_without_branching"><code class="docutils literal notranslate"><span class="pre">test_products_without_branching()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_residual_is_computed_from_particle_balance"><code class="docutils literal notranslate"><span class="pre">test_residual_is_computed_from_particle_balance()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_reuse_does_not_leak_through_gc"><code class="docutils literal notranslate"><span class="pre">test_reuse_does_not_leak_through_gc()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test_reaction.test_yield_of_custom_channel"><code class="docutils literal notranslate"><span class="pre">test_yield_of_custom_channel()</span></code></a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -71,8 +103,161 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tests">
-<h1>Tests<a class="headerlink" href="#tests" title="Link to this heading"></a></h1>
+  <section id="module-test_reaction">
+<span id="tests"></span><h1>Tests<a class="headerlink" href="#module-test_reaction" title="Link to this heading"></a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.gen_iso">
+<span class="sig-name descname"><span class="pre">gen_iso</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Isotope</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/test_reaction.html#gen_iso"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.gen_iso" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_all_reaction_kinds_follow_the_protocol">
+<span class="sig-name descname"><span class="pre">test_all_reaction_kinds_follow_the_protocol</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_all_reaction_kinds_follow_the_protocol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_all_reaction_kinds_follow_the_protocol" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_branch_of_single_product_definitions">
+<span class="sig-name descname"><span class="pre">test_branch_of_single_product_definitions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">definition</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_branch_of_single_product_definitions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_branch_of_single_product_definitions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_branch_product_must_be_in_branching_data">
+<span class="sig-name descname"><span class="pre">test_branch_product_must_be_in_branching_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_branch_product_must_be_in_branching_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_branch_product_must_be_in_branching_data" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_branch_without_branching_data_can_have_any_product">
+<span class="sig-name descname"><span class="pre">test_branch_without_branching_data_can_have_any_product</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_branch_without_branching_data_can_have_any_product"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_branch_without_branching_data_can_have_any_product" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_branching_values_are_kept_as_given">
+<span class="sig-name descname"><span class="pre">test_branching_values_are_kept_as_given</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_branching_values_are_kept_as_given"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_branching_values_are_kept_as_given" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_callers_dict_cannot_change_a_shared_reaction">
+<span class="sig-name descname"><span class="pre">test_callers_dict_cannot_change_a_shared_reaction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_callers_dict_cannot_change_a_shared_reaction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_callers_dict_cannot_change_a_shared_reaction" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_channels_without_unique_residual_refuse">
+<span class="sig-name descname"><span class="pre">test_channels_without_unique_residual_refuse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_channels_without_unique_residual_refuse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_channels_without_unique_residual_refuse" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_different_reactions_are_not_equal">
+<span class="sig-name descname"><span class="pre">test_different_reactions_are_not_equal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/test_reaction.html#test_different_reactions_are_not_equal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_different_reactions_are_not_equal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_emitted_nuclei_are_keyed_by_zaid">
+<span class="sig-name descname"><span class="pre">test_emitted_nuclei_are_keyed_by_zaid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_emitted_nuclei_are_keyed_by_zaid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_emitted_nuclei_are_keyed_by_zaid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_equal_reactions_are_the_same_object">
+<span class="sig-name descname"><span class="pre">test_equal_reactions_are_the_same_object</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/test_reaction.html#test_equal_reactions_are_the_same_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_equal_reactions_are_the_same_object" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_every_channel_is_neutron_induced_and_has_a_label">
+<span class="sig-name descname"><span class="pre">test_every_channel_is_neutron_induced_and_has_a_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_every_channel_is_neutron_induced_and_has_a_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_every_channel_is_neutron_induced_and_has_a_label" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_expand_fission_with_branching_into_scaled_branch_rates">
+<span class="sig-name descname"><span class="pre">test_expand_fission_with_branching_into_scaled_branch_rates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_expand_fission_with_branching_into_scaled_branch_rates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_expand_fission_with_branching_into_scaled_branch_rates" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_expand_of_branch_or_production_rate_is_itself">
+<span class="sig-name descname"><span class="pre">test_expand_of_branch_or_production_rate_is_itself</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">definition</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_expand_of_branch_or_production_rate_is_itself"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_expand_of_branch_or_production_rate_is_itself" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_expand_of_fission_without_branching_is_empty">
+<span class="sig-name descname"><span class="pre">test_expand_of_fission_without_branching_is_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_expand_of_fission_without_branching_is_empty"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_expand_of_fission_without_branching_is_empty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_expand_without_branching_gives_residual_and_emitted_nuclei">
+<span class="sig-name descname"><span class="pre">test_expand_without_branching_gives_residual_and_emitted_nuclei</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_expand_without_branching_gives_residual_and_emitted_nuclei"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_expand_without_branching_gives_residual_and_emitted_nuclei" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_expanded_rates_give_production_without_double_counting">
+<span class="sig-name descname"><span class="pre">test_expanded_rates_give_production_without_double_counting</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_expanded_rates_give_production_without_double_counting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_expanded_rates_give_production_without_double_counting" title="Link to this definition"></a></dt>
+<dd><p>100 fissions/s with an I135 yield of 0.06 produce 6 I135/s, however the rate is split into branches.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_given_branching_excludes_emitted_particles">
+<span class="sig-name descname"><span class="pre">test_given_branching_excludes_emitted_particles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_given_branching_excludes_emitted_particles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_given_branching_excludes_emitted_particles" title="Link to this definition"></a></dt>
+<dd><p>Only the supplied branching counts: the proton of (n,np) isn’t added on top.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_includes_is_false_for_another_parent">
+<span class="sig-name descname"><span class="pre">test_includes_is_false_for_another_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_includes_is_false_for_another_parent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_includes_is_false_for_another_parent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_many_rates_share_few_reaction_objects">
+<span class="sig-name descname"><span class="pre">test_many_rates_share_few_reaction_objects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_many_rates_share_few_reaction_objects"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_many_rates_share_few_reaction_objects" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_ordinary_channel_has_ground_state_residual">
+<span class="sig-name descname"><span class="pre">test_ordinary_channel_has_ground_state_residual</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_ordinary_channel_has_ground_state_residual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_ordinary_channel_has_ground_state_residual" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_pickling_returns_the_same_object">
+<span class="sig-name descname"><span class="pre">test_pickling_returns_the_same_object</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_pickling_returns_the_same_object"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_pickling_returns_the_same_object" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_production_yield_for_specific_examples">
+<span class="sig-name descname"><span class="pre">test_production_yield_for_specific_examples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_production_yield_for_specific_examples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_production_yield_for_specific_examples" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_production_yield_of_branch_counts_only_its_product">
+<span class="sig-name descname"><span class="pre">test_production_yield_of_branch_counts_only_its_product</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_production_yield_of_branch_counts_only_its_product"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_production_yield_of_branch_counts_only_its_product" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_products_come_from_branching">
+<span class="sig-name descname"><span class="pre">test_products_come_from_branching</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_products_come_from_branching"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_products_come_from_branching" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_products_of_branch_and_production_are_their_product">
+<span class="sig-name descname"><span class="pre">test_products_of_branch_and_production_are_their_product</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_products_of_branch_and_production_are_their_product"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_products_of_branch_and_production_are_their_product" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_products_without_branching">
+<span class="sig-name descname"><span class="pre">test_products_without_branching</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reaction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_products_without_branching"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_products_without_branching" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_residual_is_computed_from_particle_balance">
+<span class="sig-name descname"><span class="pre">test_residual_is_computed_from_particle_balance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_residual_is_computed_from_particle_balance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_residual_is_computed_from_particle_balance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_reuse_does_not_leak_through_gc">
+<span class="sig-name descname"><span class="pre">test_reuse_does_not_leak_through_gc</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_reuse_does_not_leak_through_gc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_reuse_does_not_leak_through_gc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="test_reaction.test_yield_of_custom_channel">
+<span class="sig-name descname"><span class="pre">test_yield_of_custom_channel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/test_reaction.html#test_yield_of_custom_channel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#test_reaction.test_yield_of_custom_channel" title="Link to this definition"></a></dt>
+<dd><p>A channel that isn’t in the Channel catalog should work like a catalog one.</p>
+</dd></dl>
+
 </section>
 
 

@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>reactions.channel &mdash; Reactions  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8a448e45"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../reactions.html">Reference Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tests.html">Tests</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Reactions</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">reactions.channel</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for reactions.channel</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Reaction channels: the general kind of a reaction, independent of any parent nucleus.</span>
+
+<span class="sd">A channel says what comes in and what goes out, e.g. (n,2n): a neutron is absorbed and two neutrons</span>
+<span class="sd">are emitted. Applying a channel to a parent nucleus is a :class:`reactions.reaction.Reaction`.</span>
+
+<span class="sd">The :class:`Channel` enum is the catalog of known channels and the single place they are defined.</span>
+
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Self</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZAID</span><span class="p">,</span> <span class="n">Isotope</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._util</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenMap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Alpha</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">,</span> <span class="n">He3</span><span class="p">,</span> <span class="n">Neutron</span><span class="p">,</span> <span class="n">Particle</span><span class="p">,</span> <span class="n">Photon</span><span class="p">,</span> <span class="n">Proton</span><span class="p">,</span> <span class="n">Triton</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Channel"</span><span class="p">,</span> <span class="s2">"NoUniqueResidualError"</span><span class="p">,</span> <span class="s2">"ReactionChannel"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="NoUniqueResidualError">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.NoUniqueResidualError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NoUniqueResidualError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Raised when asking for the residual nucleus of a channel that has no single residual (e.g. fission)."""</span></div>
+
+
+
+<div class="viewcode-block" id="ReactionChannel">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.ReactionChannel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReactionChannel</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The general kind of a reaction, e.g. "(n,2n)" or "(n,fission)".</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    label : str</span>
+<span class="sd">        How the channel is written, e.g. ``(n,2n)``.</span>
+<span class="sd">    ejectiles : Mapping[Particle, int]</span>
+<span class="sd">        Emitted particles and how many of each are emitted per event.</span>
+<span class="sd">    projectile : Particle</span>
+<span class="sd">        The particle inducing the reaction.</span>
+<span class="sd">    residual_state : int or None</span>
+<span class="sd">        Isomeric state of the residual nucleus (0 is the ground state), or None when the channel has</span>
+<span class="sd">        no single residual nucleus, as in fission, whose products vary.</span>
+
+<span class="sd">    """</span>
+
+    <span class="n">ser_identifier</span> <span class="o">=</span> <span class="s2">"ReactionChannel"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">ejectiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Particle</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+        <span class="n">projectile</span><span class="p">:</span> <span class="n">Particle</span> <span class="o">=</span> <span class="n">Neutron</span><span class="p">,</span>
+        <span class="n">residual_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span> <span class="o">=</span> <span class="n">FrozenMap</span><span class="p">(</span><span class="n">ejectiles</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span> <span class="o">=</span> <span class="n">projectile</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">residual_state</span> <span class="o">=</span> <span class="n">residual_state</span>
+        <span class="n">nuclei</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ZAID</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">particle</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">particle</span><span class="o">.</span><span class="n">zaid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">nuclei</span><span class="p">[</span><span class="n">particle</span><span class="o">.</span><span class="n">zaid</span><span class="p">]</span> <span class="o">=</span> <span class="n">nuclei</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">particle</span><span class="o">.</span><span class="n">zaid</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">emitted_nuclei</span><span class="p">:</span> <span class="n">FrozenMap</span><span class="p">[</span><span class="n">ZAID</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">FrozenMap</span><span class="p">(</span><span class="n">nuclei</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Emitted particles that are nuclei, keyed by their ground-state ZAID (a proton counts as H1)."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_key</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual_state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">ReactionChannel</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">_key</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_key</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">label</span>
+
+    <span class="fm">__str__</span> <span class="o">=</span> <span class="fm">__repr__</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_unique_residual</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the residual nucleus follows from the particle balance (False for e.g. fission)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="ReactionChannel.residual">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.ReactionChannel.residual">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">residual</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parent</span><span class="p">:</span> <span class="n">ZAID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ZAID</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The nucleus left behind when this channel acts on ``parent``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        NoUniqueResidualError</span>
+<span class="sd">            If the channel has no single residual, as in fission.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_unique_residual</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">NoUniqueResidualError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2"> has no unique residual nucleus"</span><span class="p">)</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">Z</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="o">.</span><span class="n">Z</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">Z</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">A</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="o">.</span><span class="n">A</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">A</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">Isotope</span><span class="o">.</span><span class="n">from_zaid_with_fallback</span><span class="p">(</span><span class="n">ZAID</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual_state</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="ReactionChannel.emitted">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.ReactionChannel.emitted">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emitted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nucleus</span><span class="p">:</span> <span class="n">ZAID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""How many of the given (ground-state) nucleus this channel emits per event."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">emitted_nuclei</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">nucleus</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ReactionChannel.serialize">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.ReactionChannel.serialize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">serialize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Channel</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ser_identifier</span><span class="p">,</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">}</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ser_identifier</span><span class="p">,</span> <span class="p">{</span>
+            <span class="s2">"label"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">label</span><span class="p">,</span>
+            <span class="s2">"ejectiles"</span><span class="p">:</span> <span class="p">[[</span><span class="n">p</span><span class="o">.</span><span class="n">serialize</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ejectiles</span><span class="o">.</span><span class="n">items</span><span class="p">()],</span>
+            <span class="s2">"projectile"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">projectile</span><span class="o">.</span><span class="n">serialize</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"residual_state"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual_state</span><span class="p">,</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="ReactionChannel.deserialize">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.ReactionChannel.deserialize">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deserialize</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">Self</span><span class="p">],</span> <span class="n">d</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="o">**</span><span class="n">_</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"name"</span> <span class="ow">in</span> <span class="n">d</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Channel</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]]</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">label</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span>
+            <span class="n">ejectiles</span><span class="o">=</span><span class="p">{</span><span class="n">Particle</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">p</span><span class="p">):</span> <span class="n">n</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">d</span><span class="p">[</span><span class="s2">"ejectiles"</span><span class="p">]},</span>
+            <span class="n">projectile</span><span class="o">=</span><span class="n">Particle</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"projectile"</span><span class="p">]),</span>
+            <span class="n">residual_state</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"residual_state"</span><span class="p">],</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unknown_outcome</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Catalog value for a channel whose products aren't determined by the channel, e.g. fission:</span>
+<span class="sd">    no listed emitted particles and no single residual nucleus. Supply branching data instead."""</span>
+    <span class="k">return</span> <span class="n">label</span><span class="p">,</span> <span class="p">{},</span> <span class="n">Neutron</span><span class="p">,</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="Channel">
+<a class="viewcode-back" href="../../reactions.html#reactions.channel.Channel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Channel</span><span class="p">(</span><span class="n">ReactionChannel</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Catalog of known reaction channels.</span>
+
+<span class="sd">    Each member is a :class:`ReactionChannel`. Values are</span>
+<span class="sd">    ``(label, ejectiles[, projectile, residual_state])``. Channels whose outcome isn't determined</span>
+<span class="sd">    by the channel (fission, heating, ...) are built with :func:`_unknown_outcome`.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from isotopes import Fe56</span>
+<span class="sd">    &gt;&gt;&gt; Channel.N2N.residual(Fe56)</span>
+<span class="sd">    Fe55</span>
+<span class="sd">    &gt;&gt;&gt; Channel.NNP.emitted(ZAID(1, 1, 0))</span>
+<span class="sd">    1</span>
+
+<span class="sd">    """</span>
+
+    <span class="c1"># The members are ReactionChannels; keep the value-based equality and hashing of ReactionChannel.</span>
+    <span class="fm">__eq__</span> <span class="o">=</span> <span class="n">ReactionChannel</span><span class="o">.</span><span class="fm">__eq__</span>
+    <span class="fm">__hash__</span> <span class="o">=</span> <span class="n">ReactionChannel</span><span class="o">.</span><span class="fm">__hash__</span>
+    <span class="fm">__str__</span> <span class="o">=</span> <span class="n">ReactionChannel</span><span class="o">.</span><span class="fm">__str__</span>
+    <span class="fm">__repr__</span> <span class="o">=</span> <span class="n">ReactionChannel</span><span class="o">.</span><span class="fm">__repr__</span>
+
+    <span class="n">NElastic</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N3N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+    <span class="n">NFission</span> <span class="o">=</span> <span class="n">_unknown_outcome</span><span class="p">(</span><span class="s1">'(n,f)'</span><span class="p">)</span>
+    <span class="n">NNAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NN3Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,n3\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+    <span class="n">N2NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,2n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,3n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NN2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,n2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N2N2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,2n2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,nHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NND2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,nd2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NNT2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,nt2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N4N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+    <span class="n">N2NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NN2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,n2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NNPAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,np\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NGamma</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,\gamma)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Photon</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,d)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,t)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,He3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N3Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,3\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Alpha</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+    <span class="n">N2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NPAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,p\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NT2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,t2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">ND2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,d2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NPD</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,pd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NPT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,pt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NDAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,d\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N5N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,5n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">})</span>
+    <span class="n">N6N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,6n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">6</span><span class="p">})</span>
+    <span class="n">N2NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNDAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,nd\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2NPAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,2np\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N7N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,7n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">7</span><span class="p">})</span>
+    <span class="n">N8N</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,8n)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">8</span><span class="p">})</span>
+    <span class="n">N5NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,5np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N6NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,6np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N7NP</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,7np)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,4n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N5NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,5n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N6NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,6n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N7NAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,7n\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N5ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,5nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N6ND</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,6nd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N5NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,5nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N6NT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,6nt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2NHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2nHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3NHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3nHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4NHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4nHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3N2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3n2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N3N2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,3n2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N3NPAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,3np\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NDT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,dt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNPD</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,npd)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNPT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,npt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNDT</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,ndt)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNPHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,npHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNDHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,ndHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNTHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,ntHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NNTAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,nt\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Triton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N2N2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,2n2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NPHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,pHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NDHe3</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,dHe3)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Deutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NHe3Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,He3\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">He3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N4N2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,4n2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N4N2Alpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,4n2\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">N4NPAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,4np\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N3P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,3p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Proton</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+    <span class="n">NN3P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,n3p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+    <span class="n">N3N2PAlpha</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s1">'(n,3n2p\alpha)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="n">Alpha</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">N5N2P</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'(n,5n2p)'</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="n">Proton</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="n">NAnything</span> <span class="o">=</span> <span class="n">_unknown_outcome</span><span class="p">(</span><span class="s2">"(n,anything)"</span><span class="p">)</span>
+    <span class="n">NInelastic</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"(n,n')"</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Photon</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+    <span class="n">NHeating</span> <span class="o">=</span> <span class="n">_unknown_outcome</span><span class="p">(</span><span class="s1">'(n,heat)'</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on Dec 22, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

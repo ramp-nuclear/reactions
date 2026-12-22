@@ -78,15 +78,15 @@ contain information about nuclear reactions, such as fission, (n,2n) and so
 on.</p>
 <p>This package provides four concepts, each with one responsibility:</p>
 <ul class="simple">
-<li><p>A <strong>channel</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionChannel</span></code>, catalogued in
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code>) is the general kind of a reaction, such
+<li><p>A <strong>channel</strong> (<a class="reference internal" href="reactions.html#reactions.channel.ReactionChannel" title="reactions.channel.ReactionChannel"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionChannel</span></code></a>, catalogued in
+<a class="reference internal" href="reactions.html#reactions.channel.Channel" title="reactions.channel.Channel"><code class="xref py py-class docutils literal notranslate"><span class="pre">Channel</span></code></a>) is the general kind of a reaction, such
 as (n,2n) or fission, independent of any parent.</p></li>
-<li><p>A <strong>reaction</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code>) is a channel acting on
+<li><p>A <strong>reaction</strong> (<a class="reference internal" href="reactions.html#reactions.reaction.Reaction" title="reactions.reaction.Reaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Reaction</span></code></a>) is a channel acting on
 a given parent, such as U235(n,f), with its energy, neutron yield and any
 known branching data. It has no single product.</p></li>
-<li><p>A <strong>branch</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionBranch</span></code>) is a reaction
+<li><p>A <strong>branch</strong> (<a class="reference internal" href="reactions.html#reactions.reaction.ReactionBranch" title="reactions.reaction.ReactionBranch"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReactionBranch</span></code></a>) is a reaction
 producing one specific product, such as U235(n,f)I135.</p></li>
-<li><p>A <strong>production reaction</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ProductionReaction</span></code>)
+<li><p>A <strong>production reaction</strong> (<a class="reference internal" href="reactions.html#reactions.production.ProductionReaction" title="reactions.production.ProductionReaction"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProductionReaction</span></code></a>)
 is everything on a parent that yields a given nucleus, such as all
 proton-producing reactions on Fe56.</p></li>
 </ul>

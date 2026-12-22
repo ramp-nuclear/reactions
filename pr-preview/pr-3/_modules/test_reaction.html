@@ -1,0 +1,444 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>test_reaction &mdash; Reactions  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8a448e45"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../reactions.html">Reference Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tests.html">Tests</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Reactions</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Module code</a></li>
+      <li class="breadcrumb-item active">test_reaction</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for test_reaction</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hypothesis.strategies</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">st</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">HealthCheck</span><span class="p">,</span> <span class="n">given</span><span class="p">,</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">H1</span><span class="p">,</span> <span class="n">H2</span><span class="p">,</span> <span class="n">I135</span><span class="p">,</span> <span class="n">U235</span><span class="p">,</span> <span class="n">ZAID</span><span class="p">,</span> <span class="n">Al27</span><span class="p">,</span> <span class="n">Fe55</span><span class="p">,</span> <span class="n">Fe56</span><span class="p">,</span> <span class="n">Fe57</span><span class="p">,</span> <span class="n">He4</span><span class="p">,</span> <span class="n">Isotope</span><span class="p">,</span> <span class="n">Mn55</span><span class="p">,</span> <span class="n">Na24</span><span class="p">,</span> <span class="n">Xe135</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">reactions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Channel</span><span class="p">,</span>
+    <span class="n">IllegalReactionCombination</span><span class="p">,</span>
+    <span class="n">Neutron</span><span class="p">,</span>
+    <span class="n">NoUniqueResidualError</span><span class="p">,</span>
+    <span class="n">ProductionReaction</span><span class="p">,</span>
+    <span class="n">Reaction</span><span class="p">,</span>
+    <span class="n">ReactionBranch</span><span class="p">,</span>
+    <span class="n">ReactionChannel</span><span class="p">,</span>
+    <span class="n">ReactionLike</span><span class="p">,</span>
+    <span class="n">ReactionRate</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">NEUTRON</span> <span class="o">=</span> <span class="n">ZAID</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="gen_iso">
+<a class="viewcode-back" href="../tests.html#test_reaction.gen_iso">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gen_iso</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Isotope</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Isotope</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="n">isos</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">builds</span><span class="p">(</span><span class="n">gen_iso</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">92</span><span class="p">),</span> <span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">238</span><span class="p">),</span> <span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<span class="n">reactions</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">builds</span><span class="p">(</span>
+    <span class="n">Reaction</span><span class="p">,</span>
+    <span class="n">isos</span><span class="p">,</span>
+    <span class="n">st</span><span class="o">.</span><span class="n">sampled_from</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">Channel</span><span class="p">)),</span>
+    <span class="n">branching</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">dictionaries</span><span class="p">(</span><span class="n">isos</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">floats</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+    <span class="n">nu</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">floats</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="n">energy</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">floats</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">energy_err</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">floats</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+<span class="p">)</span>
+
+
+<span class="c1"># --- Reuse of equal objects -------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="test_equal_reactions_are_the_same_object">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_equal_reactions_are_the_same_object">[docs]</a>
+<span class="nd">@settings</span><span class="p">(</span><span class="n">suppress_health_check</span><span class="o">=</span><span class="p">[</span><span class="n">HealthCheck</span><span class="o">.</span><span class="n">filter_too_much</span><span class="p">])</span>
+<span class="nd">@given</span><span class="p">(</span><span class="n">reactions</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_equal_reactions_are_the_same_object</span><span class="p">(</span><span class="n">reac</span><span class="p">:</span> <span class="n">Reaction</span><span class="p">):</span>
+    <span class="n">again</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">reac</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">reac</span><span class="o">.</span><span class="n">channel</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">reac</span><span class="o">.</span><span class="n">branching</span><span class="p">),</span> <span class="n">nu</span><span class="o">=</span><span class="n">reac</span><span class="o">.</span><span class="n">nu</span><span class="p">,</span>
+                     <span class="n">energy</span><span class="o">=</span><span class="n">reac</span><span class="o">.</span><span class="n">energy</span><span class="p">,</span> <span class="n">energy_err</span><span class="o">=</span><span class="n">reac</span><span class="o">.</span><span class="n">energy_err</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">again</span> <span class="ow">is</span> <span class="n">reac</span></div>
+
+
+
+<div class="viewcode-block" id="test_different_reactions_are_not_equal">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_different_reactions_are_not_equal">[docs]</a>
+<span class="nd">@settings</span><span class="p">(</span><span class="n">suppress_health_check</span><span class="o">=</span><span class="p">[</span><span class="n">HealthCheck</span><span class="o">.</span><span class="n">filter_too_much</span><span class="p">])</span>
+<span class="nd">@given</span><span class="p">(</span><span class="n">reactions</span><span class="p">,</span> <span class="n">reactions</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_different_reactions_are_not_equal</span><span class="p">(</span><span class="n">r1</span><span class="p">:</span> <span class="n">Reaction</span><span class="p">,</span> <span class="n">r2</span><span class="p">:</span> <span class="n">Reaction</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">r1</span> <span class="ow">is</span> <span class="n">r2</span><span class="p">)</span> <span class="ow">or</span> <span class="n">r1</span> <span class="o">!=</span> <span class="n">r2</span></div>
+
+
+
+<div class="viewcode-block" id="test_many_rates_share_few_reaction_objects">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_many_rates_share_few_reaction_objects">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_many_rates_share_few_reaction_objects</span><span class="p">():</span>
+    <span class="n">rates</span> <span class="o">=</span> <span class="p">[</span><span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">}),</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+             <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">({</span><span class="nb">id</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">reaction</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rates</span><span class="p">})</span> <span class="o">==</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="test_callers_dict_cannot_change_a_shared_reaction">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_callers_dict_cannot_change_a_shared_reaction">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_callers_dict_cannot_change_a_shared_reaction</span><span class="p">():</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">}</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">d</span><span class="p">[</span><span class="n">I135</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">d</span><span class="p">[</span><span class="n">Xe135</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">branching</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="test_pickling_returns_the_same_object">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_pickling_returns_the_same_object">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"obj"</span><span class="p">,</span> <span class="p">[</span>
+    <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">},</span> <span class="n">energy</span><span class="o">=</span><span class="mf">200e6</span><span class="p">),</span>
+    <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">},</span> <span class="n">energy</span><span class="o">=</span><span class="mf">200e6</span><span class="p">)</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">),</span>
+    <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_pickling_returns_the_same_object</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">obj</span><span class="p">))</span> <span class="ow">is</span> <span class="n">obj</span></div>
+
+
+
+<div class="viewcode-block" id="test_reuse_does_not_leak_through_gc">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_reuse_does_not_leak_through_gc">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_reuse_does_not_leak_through_gc</span><span class="p">():</span>
+    <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">H1</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">H1</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- Branching --------------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="test_branching_values_are_kept_as_given">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_branching_values_are_kept_as_given">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_branching_values_are_kept_as_given</span><span class="p">():</span>
+    <span class="n">yields</span> <span class="o">=</span> <span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">1.3</span><span class="p">,</span> <span class="n">Xe135</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">}</span>  <span class="c1"># sums to 2, like fission yields</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="n">yields</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">branching</span><span class="p">)</span> <span class="o">==</span> <span class="n">yields</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="n">yields</span></div>
+
+
+
+<div class="viewcode-block" id="test_products_come_from_branching">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_products_come_from_branching">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_products_come_from_branching</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">.</span><span class="n">products</span><span class="p">()[</span><span class="n">I135</span><span class="p">]</span> <span class="o">==</span> <span class="mf">0.06</span></div>
+
+
+
+<div class="viewcode-block" id="test_given_branching_excludes_emitted_particles">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_given_branching_excludes_emitted_particles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_given_branching_excludes_emitted_particles</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Only the supplied branching counts: the proton of (n,np) isn't added on top."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">Mn55</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="p">{</span><span class="n">Mn55</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">)</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span></div>
+
+
+
+<div class="viewcode-block" id="test_products_without_branching">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_products_without_branching">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"reaction"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">),</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">),</span> <span class="p">{</span><span class="n">Fe57</span><span class="p">:</span> <span class="mi">1</span><span class="p">}),</span>
+    <span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">Al27</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NAlpha</span><span class="p">),</span> <span class="p">{</span><span class="n">Na24</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">He4</span><span class="p">:</span> <span class="mi">1</span><span class="p">}),</span>
+    <span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">),</span> <span class="p">{}),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_products_without_branching</span><span class="p">(</span><span class="n">reaction</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">reaction</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="n">expected</span></div>
+
+
+
+<div class="viewcode-block" id="test_products_of_branch_and_production_are_their_product">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_products_of_branch_and_production_are_their_product">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_products_of_branch_and_production_are_their_product</span><span class="p">():</span>
+    <span class="n">branch</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">branch</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">)</span><span class="o">.</span><span class="n">products</span><span class="p">())</span> <span class="o">==</span> <span class="p">{</span><span class="n">H1</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="test_branch_product_must_be_in_branching_data">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_branch_product_must_be_in_branching_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_branch_product_must_be_in_branching_data</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">IllegalReactionCombination</span><span class="p">):</span>
+        <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">Xe135</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_branch_without_branching_data_can_have_any_product">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_branch_without_branching_data_can_have_any_product">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_branch_without_branching_data_can_have_any_product</span><span class="p">():</span>
+    <span class="n">sink</span> <span class="o">=</span> <span class="n">ZAID</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">ReactionBranch</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">H1</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">),</span> <span class="n">sink</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">b</span><span class="o">.</span><span class="n">product</span> <span class="ow">is</span> <span class="n">sink</span></div>
+
+
+
+<div class="viewcode-block" id="test_branch_of_single_product_definitions">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_branch_of_single_product_definitions">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"definition"</span><span class="p">,</span> <span class="p">[</span>
+    <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">),</span>
+    <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_branch_of_single_product_definitions</span><span class="p">(</span><span class="n">definition</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">definition</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">)</span> <span class="ow">is</span> <span class="n">definition</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">IllegalReactionCombination</span><span class="p">):</span>
+        <span class="n">definition</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">Xe135</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- Channels ---------------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="test_residual_is_computed_from_particle_balance">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_residual_is_computed_from_particle_balance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_residual_is_computed_from_particle_balance</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="o">.</span><span class="n">residual</span><span class="p">(</span><span class="n">H1</span><span class="p">)</span> <span class="o">==</span> <span class="n">H2</span>
+    <span class="k">assert</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="o">.</span><span class="n">residual</span><span class="p">(</span><span class="n">Fe56</span><span class="p">)</span> <span class="o">==</span> <span class="n">ZAID</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_channels_without_unique_residual_refuse">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_channels_without_unique_residual_refuse">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">,</span> <span class="p">[</span><span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NAnything</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NHeating</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_channels_without_unique_residual_refuse</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">channel</span><span class="o">.</span><span class="n">residual_state</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">channel</span><span class="o">.</span><span class="n">has_unique_residual</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">NoUniqueResidualError</span><span class="p">):</span>
+        <span class="n">channel</span><span class="o">.</span><span class="n">residual</span><span class="p">(</span><span class="n">U235</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_every_channel_is_neutron_induced_and_has_a_label">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_every_channel_is_neutron_induced_and_has_a_label">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">Channel</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_every_channel_is_neutron_induced_and_has_a_label</span><span class="p">(</span><span class="n">channel</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">channel</span><span class="o">.</span><span class="n">projectile</span><span class="o">.</span><span class="n">zaid</span> <span class="o">==</span> <span class="n">NEUTRON</span>
+    <span class="k">assert</span> <span class="n">channel</span><span class="o">.</span><span class="n">label</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"(n,"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --- Production reactions ---------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="test_production_yield_for_specific_examples">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_production_yield_for_specific_examples">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"parent"</span><span class="p">,</span> <span class="s2">"product"</span><span class="p">,</span> <span class="s2">"reaction"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">),</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2P</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">NEUTRON</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N3N</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">ZAID</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">}),</span> <span class="mf">0.06</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_production_yield_for_specific_examples</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">product</span><span class="p">,</span> <span class="n">reaction</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="n">prod</span> <span class="o">=</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">product</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">prod</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">reaction</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">expected</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">prod</span><span class="o">.</span><span class="n">includes</span><span class="p">(</span><span class="n">reaction</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">expected</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_production_yield_of_branch_counts_only_its_product">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_production_yield_of_branch_counts_only_its_product">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_production_yield_of_branch_counts_only_its_product</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">,</span> <span class="n">Xe135</span><span class="p">:</span> <span class="mf">0.002</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">)</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">)</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">Xe135</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span></div>
+
+
+
+<div class="viewcode-block" id="test_includes_is_false_for_another_parent">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_includes_is_false_for_another_parent">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_includes_is_false_for_another_parent</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">)</span><span class="o">.</span><span class="n">includes</span><span class="p">(</span><span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="test_yield_of_custom_channel">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_yield_of_custom_channel">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_yield_of_custom_channel</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""A channel that isn't in the Channel catalog should work like a catalog one."""</span>
+    <span class="n">custom_n2n</span> <span class="o">=</span> <span class="n">ReactionChannel</span><span class="p">(</span><span class="s2">"(n,2n)"</span><span class="p">,</span> <span class="p">{</span><span class="n">Neutron</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">Fe55</span><span class="p">)</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">custom_n2n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span></div>
+
+
+
+<div class="viewcode-block" id="test_expanded_rates_give_production_without_double_counting">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_expanded_rates_give_production_without_double_counting">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_expanded_rates_give_production_without_double_counting</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""100 fissions/s with an I135 yield of 0.06 produce 6 I135/s, however the rate is split into branches."""</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">}),</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">production</span> <span class="o">=</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">branch_rate</span><span class="o">.</span><span class="n">mean</span> <span class="o">*</span> <span class="n">production</span><span class="o">.</span><span class="n">yield_of</span><span class="p">(</span><span class="n">branch_rate</span><span class="o">.</span><span class="n">reaction</span><span class="p">)</span> <span class="k">for</span> <span class="n">branch_rate</span> <span class="ow">in</span> <span class="n">rate</span><span class="o">.</span><span class="n">expand</span><span class="p">())</span>
+    <span class="k">assert</span> <span class="n">total</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">6.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_expand_fission_with_branching_into_scaled_branch_rates">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_expand_fission_with_branching_into_scaled_branch_rates">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_expand_fission_with_branching_into_scaled_branch_rates</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">,</span> <span class="n">Xe135</span><span class="p">:</span> <span class="mf">0.002</span><span class="p">})</span>
+    <span class="n">expanded</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="o">.</span><span class="n">reaction</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">std</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">()}</span>
+    <span class="k">assert</span> <span class="n">expanded</span> <span class="o">==</span> <span class="p">{</span><span class="n">r</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">):</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">((</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)),</span> <span class="n">r</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">Xe135</span><span class="p">):</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">((</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">))}</span></div>
+
+
+
+<div class="viewcode-block" id="test_expand_without_branching_gives_residual_and_emitted_nuclei">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_expand_without_branching_gives_residual_and_emitted_nuclei">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_expand_without_branching_gives_residual_and_emitted_nuclei</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">Al27</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NAlpha</span><span class="p">)</span>
+    <span class="n">expanded</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="o">.</span><span class="n">product</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">()}</span>
+    <span class="k">assert</span> <span class="n">expanded</span> <span class="o">==</span> <span class="p">{</span><span class="n">Na24</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">He4</span><span class="p">:</span> <span class="mf">10.0</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="test_expand_of_branch_or_production_rate_is_itself">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_expand_of_branch_or_production_rate_is_itself">[docs]</a>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"definition"</span><span class="p">,</span> <span class="p">[</span>
+    <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">),</span>
+    <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">Fe56</span><span class="p">,</span> <span class="n">H1</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_expand_of_branch_or_production_rate_is_itself</span><span class="p">(</span><span class="n">definition</span><span class="p">):</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">definition</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">rate</span><span class="o">.</span><span class="n">expand</span><span class="p">())</span> <span class="o">==</span> <span class="p">[</span><span class="n">rate</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="test_expand_of_fission_without_branching_is_empty">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_expand_of_fission_without_branching_is_empty">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_expand_of_fission_without_branching_is_empty</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">ReactionRate</span><span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">),</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">())</span> <span class="o">==</span> <span class="p">[]</span></div>
+
+
+
+<div class="viewcode-block" id="test_emitted_nuclei_are_keyed_by_zaid">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_emitted_nuclei_are_keyed_by_zaid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_emitted_nuclei_are_keyed_by_zaid</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Channel</span><span class="o">.</span><span class="n">NNP</span><span class="o">.</span><span class="n">emitted_nuclei</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="n">H1</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">NEUTRON</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="nb">dict</span><span class="p">(</span><span class="n">Channel</span><span class="o">.</span><span class="n">NGamma</span><span class="o">.</span><span class="n">emitted_nuclei</span><span class="p">)</span> <span class="o">==</span> <span class="p">{}</span></div>
+
+
+
+<span class="c1"># --- Common interface -------------------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="test_all_reaction_kinds_follow_the_protocol">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_all_reaction_kinds_follow_the_protocol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_all_reaction_kinds_follow_the_protocol</span><span class="p">():</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Reaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">Channel</span><span class="o">.</span><span class="n">NFission</span><span class="p">,</span> <span class="n">branching</span><span class="o">=</span><span class="p">{</span><span class="n">I135</span><span class="p">:</span> <span class="mf">0.06</span><span class="p">})</span>
+    <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">branch</span><span class="p">(</span><span class="n">I135</span><span class="p">),</span> <span class="n">ProductionReaction</span><span class="p">(</span><span class="n">U235</span><span class="p">,</span> <span class="n">I135</span><span class="p">)):</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">ReactionLike</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="test_ordinary_channel_has_ground_state_residual">
+<a class="viewcode-back" href="../tests.html#test_reaction.test_ordinary_channel_has_ground_state_residual">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ordinary_channel_has_ground_state_residual</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="o">.</span><span class="n">residual_state</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">Channel</span><span class="o">.</span><span class="n">N2N</span><span class="o">.</span><span class="n">has_unique_residual</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      <span class="lastupdated">Last updated on Dec 22, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
