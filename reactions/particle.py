@@ -69,7 +69,10 @@ class Particle:
 
     @classmethod
     def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
-        return cls(**d)
+        """The canonical object for this particle: a named particle such as :data:`Proton` when it
+        matches one, otherwise one shared instance per distinct custom particle."""
+        particle = cls(**d)
+        return _canonical.setdefault(particle, particle)
 
 
 class NamedParticle(Particle, Enum):
@@ -90,6 +93,9 @@ class NamedParticle(Particle, Enum):
     He3 = (2, 3, 'helium-3', r'$^{3}He$')
     Alpha = (2, 4, 'alpha', r'$\alpha$')
 
+
+_canonical: dict[Particle, Particle] = {p: p for p in NamedParticle}
+"""Deserialized particles, by value, so equal particles are one object. Seeded with the named particles."""
 
 Photon = NamedParticle.Photon
 Neutron = NamedParticle.Neutron

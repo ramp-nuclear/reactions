@@ -8,8 +8,10 @@ from ramp_core import RampJSONDecoder, RampJSONEncoder
 
 from reactions import (
     Channel,
+    Neutron,
     Particle,
     ProductionReaction,
+    Proton,
     Reaction,
     ReactionBranch,
     ReactionChannel,
@@ -78,3 +80,20 @@ def _test_ser_deser(x):
 
 for cls, strat in strats.items():
     globals()[f"test_ser_deser_{cls.__name__}"] = settings(deadline=None)(given(strat)(_test_ser_deser))
+
+
+def _json_round_trip(channel: ReactionChannel) -> ReactionChannel:
+    return ReactionChannel.deserialize(json.loads(json.dumps(channel.serialize()[1])))
+
+
+def test_deserialized_channels_share_the_named_particle_objects():
+    """5000 custom channels emitting protons must not come back holding 5000 proton copies."""
+    channels = [_json_round_trip(ReactionChannel(f"(n,p){i}", {Proton: 1})) for i in range(5000)]
+    assert all(next(iter(c.ejectiles)) is Proton for c in channels)
+    assert all(c.projectile is Neutron for c in channels)
+
+
+def test_deserialized_custom_particles_are_shared():
+    muon = Particle(-1, 0, "muon", "mu")
+    first, second = (_json_round_trip(ReactionChannel(f"(n,mu){i}", {muon: 1})) for i in range(2))
+    assert next(iter(first.ejectiles)) is next(iter(second.ejectiles))
