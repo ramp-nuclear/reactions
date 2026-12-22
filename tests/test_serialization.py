@@ -7,11 +7,14 @@ from isotopes import ZAID
 from ramp_core import RampJSONDecoder, RampJSONEncoder
 
 from reactions import (
+    Channel,
+    Neutron,
     Particle,
     ProductionReaction,
-    ProtoReaction,
+    Proton,
     Reaction,
-    ReactionCategory,
+    ReactionBranch,
+    ReactionChannel,
     ReactionRate,
     jsonable,
 )
@@ -21,26 +24,32 @@ zaids = st.tuples(
     st.integers(min_value=0, max_value=100),
     st.integers(min_value=0, max_value=3),
 ).map(lambda x: ZAID(x[0], x[1], x[2]))
-branches = st.dictionaries(zaids, st.floats(min_value=1e-10, max_value=1.0)).map(
-    lambda d: {k: v / sum(d.values()) for k, v in d.items()}
-)
-proto = st.builds(ProtoReaction, zaids, branching=st.none() | branches, spectra=st.just(tuple()))
-reac = st.builds(Reaction, proto, zaids)
-preac = st.builds(ProductionReaction, zaids, zaids, st.text())
+branches = st.dictionaries(zaids, st.floats(min_value=1e-10, max_value=2.0))
 particles = st.builds(Particle, st.integers(min_value=0, max_value=4), st.integers(min_value=0, max_value=4), st.text())
-rcategories = st.builds(ReactionCategory, st.text(), st.dictionaries(particles, st.integers(min_value=1, max_value=3)))
+custom_channels = st.builds(
+    ReactionChannel,
+    st.text(),
+    st.dictionaries(particles, st.integers(min_value=1, max_value=3)),
+    particles,
+    st.none() | st.integers(min_value=0, max_value=3),
+)
+channels = st.sampled_from(list(Channel)) | custom_channels
+reac = st.builds(Reaction, zaids, channels, branching=branches, energy=st.floats(0, 1e9), nu=st.floats(0, 4))
+branch = reac.flatmap(lambda r: st.sampled_from(sorted(r.branching)).map(r.branch) if r.branching
+                      else zaids.map(r.branch))
+preac = st.builds(ProductionReaction, zaids, zaids, particles)
 rates = st.builds(
     ReactionRate,
     st.text(),
-    st.one_of(proto, reac, preac),
+    st.one_of(reac, branch, preac),
     st.floats(min_value=0, max_value=100),
     st.floats(min_value=0, max_value=1),
 )
 
 strats = {
-    ProtoReaction: proto,
     Reaction: reac,
-    ReactionCategory: rcategories,
+    ReactionBranch: branch,
+    ReactionChannel: channels,
     ProductionReaction: preac,
     ReactionRate: rates,
     Particle: particles,
@@ -71,3 +80,20 @@ def _test_ser_deser(x):
 
 for cls, strat in strats.items():
     globals()[f"test_ser_deser_{cls.__name__}"] = settings(deadline=None)(given(strat)(_test_ser_deser))
+
+
+def _json_round_trip(channel: ReactionChannel) -> ReactionChannel:
+    return ReactionChannel.deserialize(json.loads(json.dumps(channel.serialize()[1])))
+
+
+def test_deserialized_channels_share_the_named_particle_objects():
+    """5000 custom channels emitting protons must not come back holding 5000 proton copies."""
+    channels = [_json_round_trip(ReactionChannel(f"(n,p){i}", {Proton: 1})) for i in range(5000)]
+    assert all(next(iter(c.ejectiles)) is Proton for c in channels)
+    assert all(c.projectile is Neutron for c in channels)
+
+
+def test_deserialized_custom_particles_are_shared():
+    muon = Particle(-1, 0, "muon", "mu")
+    first, second = (_json_round_trip(ReactionChannel(f"(n,mu){i}", {muon: 1})) for i in range(2))
+    assert next(iter(first.ejectiles)) is next(iter(second.ejectiles))

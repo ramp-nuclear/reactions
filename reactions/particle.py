@@ -3,15 +3,22 @@
 """
 from enum import Enum
 
-__all__ = ['Particle', 'Photon', 'Proton', 'Neutron', 'Deutron', 'Triton',
-           'He3', 'Alpha', 'Electron', 'Positron']
+__all__ = [
+    'Alpha',
+    'Deutron',
+    'Electron',
+    'He3',
+    'Neutron',
+    'Particle',
+    'Photon',
+    'Positron',
+    'Proton',
+    'Triton',
+]
 
-from typing import Any, Type, TypeVar
+from typing import Any, Self
 
-try:
-    from typing import Self
-except ImportError:
-    Self = TypeVar("Self")
+from isotopes import ZAID, Isotope
 
 
 class Particle:
@@ -19,10 +26,14 @@ class Particle:
 
     Parameters
     ----------
-    charge - The charge of the particle, in elementary charges (i.e, -1 for an electron)
-    mass - Mass of the particle. Used as its A-number.
-    name - Name to call the particle by.
-    sign - Way to represent it in strings, if different from name.
+    charge : int
+        The charge of the particle, in elementary charges (i.e, -1 for an electron).
+    mass : int
+        Mass of the particle. Used as its A-number.
+    name : str
+        Name to call the particle by.
+    sign : str, optional
+        Way to represent it in strings, if different from name.
 
     """
 
@@ -39,27 +50,33 @@ class Particle:
 
     __str__ = __repr__
 
+    @property
+    def zaid(self) -> ZAID | None:
+        """The ground-state nucleus this particle is (e.g. H1 for a proton), or None if it isn't a nucleus."""
+        if self.A == 0 or self.Z < 0:
+            return None
+        return Isotope.from_zaid_with_fallback(ZAID(self.Z, self.A, 0))
+
     def __eq__(self: Self, other: Self) -> bool:
+        """Particles only equal particles. To compare with a nucleus, use :attr:`zaid`."""
         if not isinstance(other, Particle):
             return NotImplemented
-        return (self.Z == other.Z
-                and self.A == other.A
-                and self._name == other._name
-                and self._representation == other._representation
-                )
+        return (self.Z, self.A, self._name, self._representation) == (
+            other.Z, other.A, other._name, other._representation)
 
     def __hash__(self):
         return hash((self.Z, self.A, self._name, self._representation))
 
     def serialize(self) -> tuple[str, dict]:
-        return self.ser_identifier, dict(charge=self.Z, 
-                                         mass=self.A, 
-                                         name=self._name, 
-                                         sign=self._representation)
+        return self.ser_identifier, {"charge": self.Z, "mass": self.A, "name": self._name,
+                                     "sign": self._representation}
 
     @classmethod
-    def deserialize(cls: Type[Self], d: dict[str, Any], **_) -> Self:
-        return cls(**d)
+    def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
+        """The canonical object for this particle: a named particle such as :data:`Proton` when it
+        matches one, otherwise one shared instance per distinct custom particle."""
+        particle = cls(**d)
+        return _canonical.setdefault(particle, particle)
 
 
 class NamedParticle(Particle, Enum):
@@ -80,6 +97,9 @@ class NamedParticle(Particle, Enum):
     He3 = (2, 3, 'helium-3', r'$^{3}He$')
     Alpha = (2, 4, 'alpha', r'$\alpha$')
 
+
+_canonical: dict[Particle, Particle] = {p: p for p in NamedParticle}
+"""Deserialized particles, by value, so equal particles are one object. Seeded with the named particles."""
 
 Photon = NamedParticle.Photon
 Neutron = NamedParticle.Neutron
