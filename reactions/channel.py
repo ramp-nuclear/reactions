@@ -117,11 +117,18 @@ class ReactionChannel:
         )
 
 
+def _unknown_outcome(label: str) -> tuple:
+    """Catalog value for a channel whose products aren't determined by the channel, e.g. fission:
+    no listed emitted particles and no single residual nucleus. Supply branching data instead."""
+    return label, {}, Neutron, None
+
+
 class Channel(ReactionChannel, Enum):
     """Catalog of known reaction channels.
 
     Each member is a :class:`ReactionChannel`. Values are
-    ``(label, ejectiles[, projectile, residual_state])``; ``residual_state`` None means no single residual.
+    ``(label, ejectiles[, projectile, residual_state])``. Channels whose outcome isn't determined
+    by the channel (fission, heating, ...) are built with :func:`_unknown_outcome`.
 
     Examples
     --------
@@ -143,7 +150,7 @@ class Channel(ReactionChannel, Enum):
     N2ND = ('(n,2nd)', {Neutron: 2, Deutron: 1})
     N2N = ('(n,2n)', {Neutron: 2})
     N3N = ('(n,3n)', {Neutron: 3})
-    NFission = ('(n,f)', {Neutron: 1, Photon: 1}, Neutron, None)
+    NFission = _unknown_outcome('(n,f)')
     NNAlpha = (r'(n,n\alpha)', {Neutron: 1, Alpha: 1})
     NN3Alpha = (r'(n,n3\alpha)', {Neutron: 1, Alpha: 3})
     N2NAlpha = (r'(n,2n\alpha)', {Neutron: 2, Alpha: 1})
@@ -224,6 +231,6 @@ class Channel(ReactionChannel, Enum):
     NN3P = ('(n,n3p)', {Neutron: 1, Proton: 3})
     N3N2PAlpha = (r'(n,3n2p\alpha)', {Neutron: 3, Proton: 2, Alpha: 1})
     N5N2P = ('(n,5n2p)', {Neutron: 5, Proton: 2})
-    NAnything = ("(n,anything)", {Neutron: 1}, Neutron, None)
+    NAnything = _unknown_outcome("(n,anything)")
     NInelastic = ("(n,n')", {Neutron: 1, Photon: 1})
-    NHeating = ('(n,heat)', {Neutron: 1}, Neutron, None)
+    NHeating = _unknown_outcome('(n,heat)')

@@ -17,9 +17,9 @@ This package provides four concepts, each with one responsibility:
   as (n,2n) or fission, independent of any parent.
 * A **reaction** (:class:`~reactions.reaction.Reaction`) is a channel acting on
   a given parent, such as U235(n,f), with its energy, neutron yield and any
-  known branching data. It has no single target.
+  known branching data. It has no single product.
 * A **branch** (:class:`~reactions.reaction.ReactionBranch`) is a reaction
-  producing one specific target, such as U235(n,f)I135.
+  producing one specific product, such as U235(n,f)I135.
 * A **production reaction** (:class:`~reactions.production.ProductionReaction`)
   is everything on a parent that yields a given nucleus, such as all
   proton-producing reactions on Fe56.

@@ -8,6 +8,7 @@ from isotopes import H1, H2, I135, U235, ZAID, Al27, Fe55, Fe56, Fe57, He4, Isot
 
 from reactions import (
     Channel,
+    IllegalReactionCombination,
     Neutron,
     NoUniqueResidualError,
     ProductionReaction,
@@ -117,30 +118,30 @@ def test_products_without_branching(reaction, expected):
     assert dict(reaction.products()) == expected
 
 
-def test_products_of_branch_and_production_are_their_target():
+def test_products_of_branch_and_production_are_their_product():
     branch = Reaction(U235, Channel.NFission, branching={I135: 0.06}).branch(I135)
     assert dict(branch.products()) == {I135: 1.0}
     assert dict(ProductionReaction(Fe56, H1).products()) == {H1: 1.0}
 
 
-def test_branch_target_must_be_in_branching_data():
-    with pytest.raises(ValueError):
+def test_branch_product_must_be_in_branching_data():
+    with pytest.raises(IllegalReactionCombination):
         Reaction(U235, Channel.NFission, branching={I135: 0.06}).branch(Xe135)
 
 
-def test_branch_without_branching_data_can_have_any_target():
+def test_branch_without_branching_data_can_have_any_product():
     sink = ZAID(0, 0, 0)
     b = ReactionBranch(Reaction(H1, Channel.NGamma), sink)
-    assert b.target is sink
+    assert b.product is sink
 
 
 @pytest.mark.parametrize("definition", [
     Reaction(U235, Channel.NFission, branching={I135: 0.06}).branch(I135),
     ProductionReaction(U235, I135),
 ])
-def test_branch_of_targeted_definitions(definition):
+def test_branch_of_single_product_definitions(definition):
     assert definition.branch(I135) is definition
-    with pytest.raises(ValueError):
+    with pytest.raises(IllegalReactionCombination):
         definition.branch(Xe135)
 
 
@@ -169,7 +170,7 @@ def test_every_channel_is_neutron_induced_and_has_a_label(channel):
 # --- Production reactions ---------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(("parent", "target", "reaction", "expected"), [
+@pytest.mark.parametrize(("parent", "product", "reaction", "expected"), [
     (Fe56, H1, Reaction(Fe56, Channel.NNP), 1),
     (Fe56, H1, Reaction(Fe56, Channel.N2P), 2),
     (Fe56, NEUTRON, Reaction(Fe56, Channel.N3N), 3),
@@ -178,13 +179,13 @@ def test_every_channel_is_neutron_induced_and_has_a_label(channel):
     (U235, I135, Reaction(U235, Channel.NFission), 0),
     (Fe56, H1, Reaction(Fe56, Channel.N2N), 0),
 ])
-def test_production_yield_for_specific_examples(parent, target, reaction, expected):
-    prod = ProductionReaction(parent, target)
+def test_production_yield_for_specific_examples(parent, product, reaction, expected):
+    prod = ProductionReaction(parent, product)
     assert prod.yield_of(reaction) == pytest.approx(expected)
     assert prod.includes(reaction) == (expected > 0)
 
 
-def test_production_yield_of_branch_counts_only_its_target():
+def test_production_yield_of_branch_counts_only_its_product():
     r = Reaction(U235, Channel.NFission, branching={I135: 0.06, Xe135: 0.002})
     assert ProductionReaction(U235, I135).yield_of(r.branch(I135)) == 1
     assert ProductionReaction(U235, I135).yield_of(r.branch(Xe135)) == 0
@@ -216,7 +217,7 @@ def test_expand_fission_with_branching_into_scaled_branch_rates():
 
 def test_expand_without_branching_gives_residual_and_emitted_nuclei():
     r = Reaction(Al27, Channel.NAlpha)
-    expanded = {x.target: x.mean for x in ReactionRate("c", r, 10.0, 1.0).expand()}
+    expanded = {x.product: x.mean for x in ReactionRate("c", r, 10.0, 1.0).expand()}
     assert expanded == {Na24: 10.0, He4: 10.0}
 
 

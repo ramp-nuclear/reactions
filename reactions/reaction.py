@@ -1,8 +1,8 @@
 """Reactions on a specific parent nucleus.
 
 * :class:`Reaction` - a channel acting on a parent, with its per-event data (energy, nu) and,
-  optionally, the known branching into products. It has no single target.
-* :class:`ReactionBranch` - one outcome of a :class:`Reaction`: the reaction plus one target nucleus.
+  optionally, the known branching into products. It has no single product.
+* :class:`ReactionBranch` - one outcome of a :class:`Reaction`: the reaction plus one product nucleus.
 * :class:`ReactionLike` - the interface shared by these and by
   :class:`reactions.production.ProductionReaction`.
 
@@ -25,8 +25,13 @@ __all__ = ["IllegalReactionCombination", "Reaction", "ReactionBranch", "Reaction
 
 
 class IllegalReactionCombination(ValueError):
-    """Raised when asking a ProductionReaction its yield from a reaction that
-    has a different parent or inducing projectile. """
+    """Raised when reactions or products that can't go together are combined.
+
+    For example: a branch to a product missing from the reaction's branching data, asking a
+    single-product definition for another product, or asking a production reaction for the
+    yield of a reaction on another parent or projectile.
+
+    """
 
 
 @runtime_checkable
@@ -79,7 +84,7 @@ class _ByConstructor:
 
 @dataclass(frozen=True)
 class Reaction(_ByConstructor, metaclass=Interned):
-    """A reaction channel acting on a specific parent nucleus, without a specific target.
+    """A reaction channel acting on a specific parent nucleus, without a specific product.
 
     Parameters
     ----------
@@ -175,11 +180,11 @@ class Reaction(_ByConstructor, metaclass=Interned):
 
 @dataclass(frozen=True)
 class ReactionBranch(_ByConstructor, metaclass=Interned):
-    """One outcome of a :class:`Reaction`: the reaction producing a specific target.
+    """One outcome of a :class:`Reaction`: the reaction producing a specific product.
 
     A branch is a definition, e.g. "U235(n,gamma) producing U236"; it has no rate of its own.
     A rate of it (see :class:`reactions.reaction_rate.ReactionRate`) is the production rate of
-    ``target`` through ``reaction``. If the reaction has branching data, the target must be one
+    ``product`` through ``reaction``. If the reaction has branching data, the product must be one
     of its entries.
 
     Examples
@@ -187,7 +192,7 @@ class ReactionBranch(_ByConstructor, metaclass=Interned):
     >>> from isotopes import H1, H2
     >>> from reactions.channel import Channel
     >>> b = Reaction(H1, Channel.NGamma).branch(Channel.NGamma.residual(H1))
-    >>> b, b.target == H2, dict(b.products()) == {H2: 1.0}
+    >>> b, b.product == H2, dict(b.products()) == {H2: 1.0}
     (H1(n,\\gamma)H2, True, True)
 
     """
@@ -195,11 +200,11 @@ class ReactionBranch(_ByConstructor, metaclass=Interned):
     ser_identifier = "ReactionBranch"
 
     reaction: Reaction
-    target: ZAID
+    product: ZAID
 
     def __post_init__(self):
-        if self.reaction.branching and self.target not in self.reaction.branching:
-            raise ValueError(f"{self.target} is not among the branches of {self.reaction}")
+        if self.reaction.branching and self.product not in self.reaction.branching:
+            raise IllegalReactionCombination(f"{self.product} is not among the branches of {self.reaction}")
 
     @property
     def parent(self) -> ZAID:
@@ -226,23 +231,23 @@ class ReactionBranch(_ByConstructor, metaclass=Interned):
         return self.reaction.nu
 
     def products(self) -> Mapping[ZAID, float]:
-        """Just the target: a rate of this branch is the production rate of its target."""
-        return FrozenMap({self.target: 1.0})
+        """Just the product: a rate of this branch is the production rate of its product."""
+        return FrozenMap({self.product: 1.0})
 
     def branch(self, product: ZAID) -> Self:
-        """This branch itself, if ``product`` is its target."""
-        if product != self.target:
-            raise IllegalReactionCombination(f"{self} only produces {self.target}, not {product}")
+        """This branch itself, if ``product`` is what it produces."""
+        if product != self.product:
+            raise IllegalReactionCombination(f"{self} only produces {self.product}, not {product}")
         return self
 
     def __repr__(self) -> str:
-        return f"{self.reaction}{self.target}"
+        return f"{self.reaction}{self.product}"
 
     __str__ = __repr__
 
     def serialize(self) -> tuple[str, dict[str, Any]]:
-        return self.ser_identifier, {"reaction": self.reaction.serialize(), "target": int(self.target)}
+        return self.ser_identifier, {"reaction": self.reaction.serialize(), "product": int(self.product)}
 
     @classmethod
     def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
-        return cls(Reaction.deserialize(d["reaction"][1]), zaid_from_int(d["target"]))
+        return cls(Reaction.deserialize(d["reaction"][1]), zaid_from_int(d["product"]))

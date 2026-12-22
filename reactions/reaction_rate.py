@@ -55,15 +55,15 @@ class ReactionRate:
         return self.reaction.parent
 
     @property
-    def target(self) -> ZAID:
-        """The target of the reaction.
+    def product(self) -> ZAID:
+        """The product of the reaction.
 
         Raises
         ------
-        AttributeError if the reaction has no single target (a :class:`reactions.reaction.Reaction`).
+        AttributeError if the reaction has no single product (a :class:`reactions.reaction.Reaction`).
 
         """
-        return self.reaction.target
+        return self.reaction.product
 
     @property
     def label(self) -> str:

@@ -1,7 +1,7 @@
 """Production reactions: everything on a parent that yields a given nucleus.
 
 A :class:`ProductionReaction` such as "(n,p_tot) on Fe56" stands for the aggregate of all reactions on
-the parent that produce the target, whether it is emitted (a proton from (n,p), (n,np), ...) or left
+the parent that produce the product, whether it is emitted (a proton from (n,p), (n,np), ...) or left
 behind as the residual or a branch product.
 
 """
@@ -23,7 +23,7 @@ __all__ = ["ProductionReaction"]
 
 @dataclass(frozen=True)
 class ProductionReaction(_ByConstructor, metaclass=Interned):
-    """All reactions induced by ``projectile`` on ``parent`` that yield ``target``.
+    """All reactions induced by ``projectile`` on ``parent`` that yield ``product``.
 
     It has no per-event energy or neutron yield of its own: :attr:`energy`, :attr:`energy_err` and
     :attr:`nu` are 0.
@@ -45,7 +45,7 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
     ser_identifier = "ProductionReaction"
 
     parent: ZAID
-    target: ZAID
+    product: ZAID
     projectile: Particle = Neutron
 
     @property
@@ -65,7 +65,7 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
 
     @property
     def label(self) -> str:
-        return f"({self.projectile},{self.target}_tot)"
+        return f"({self.projectile},{self.product}_tot)"
 
     def _mismatches(self, reaction: Reaction | ReactionBranch) -> list[str]:
         problems = []
@@ -76,10 +76,10 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
         return problems
 
     def yield_of(self, reaction: ReactionChannel | Reaction | ReactionBranch) -> float:
-        """How many ``target`` nuclei a rate of ``reaction`` contributes per unit of that rate.
+        """How many ``product`` nuclei a rate of ``reaction`` contributes per unit of that rate.
 
-        That is the target's entry in ``reaction.products()``: given branching data counts as is,
-        and a branch counts 1 if it produces the target.
+        That is the product's entry in ``reaction.products()``: given branching data counts as is,
+        and a branch counts 1 if it produces the product.
 
         Raises
         ------
@@ -91,7 +91,7 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
             reaction = Reaction(self.parent, reaction)
         if problems := self._mismatches(reaction):
             raise IllegalReactionCombination(" and ".join(problems))
-        return reaction.products().get(self.target, 0.0)
+        return reaction.products().get(self.product, 0.0)
 
     def includes(self, reaction: ReactionChannel | Reaction | ReactionBranch) -> bool:
         """Whether ``reaction`` contributes to this production. False for another parent or projectile."""
@@ -100,13 +100,13 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
         return not self._mismatches(reaction) and self.yield_of(reaction) > 0
 
     def products(self) -> Mapping[ZAID, float]:
-        """Just the target: a rate of this production reaction is the production rate of its target."""
-        return FrozenMap({self.target: 1.0})
+        """Just the product: a rate of this production reaction is the production rate of its product."""
+        return FrozenMap({self.product: 1.0})
 
     def branch(self, product: ZAID) -> Self:
-        """This production reaction itself, if ``product`` is its target."""
-        if product != self.target:
-            raise ValueError(f"{self} only produces {self.target}, not {product}")
+        """This production reaction itself, if ``product`` is what it produces."""
+        if product != self.product:
+            raise IllegalReactionCombination(f"{self} only produces {self.product}, not {product}")
         return self
 
     def __repr__(self) -> str:
@@ -117,7 +117,7 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
     def serialize(self) -> tuple[str, dict[str, Any]]:
         return self.ser_identifier, {
             "parent": int(self.parent),
-            "target": int(self.target),
+            "product": int(self.product),
             "projectile": self.projectile.serialize()[1],
         }
 
@@ -125,6 +125,6 @@ class ProductionReaction(_ByConstructor, metaclass=Interned):
     def deserialize(cls: type[Self], d: dict[str, Any], **_) -> Self:
         return cls(
             zaid_from_int(d["parent"]),
-            zaid_from_int(d["target"]),
+            zaid_from_int(d["product"]),
             Particle.deserialize(d["projectile"]),
         )
