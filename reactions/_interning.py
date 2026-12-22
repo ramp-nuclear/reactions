@@ -9,6 +9,7 @@ never re-initialized, so it can't be altered by a later construction.
 
 """
 
+import inspect
 from typing import Any
 
 __all__ = ["Interned", "construct"]
@@ -30,6 +31,12 @@ class Interned(type):
     def __call__(cls, *args, **kwargs):
         obj = super().__call__(*args, **kwargs)
         return cls._instances.setdefault(obj, obj)
+
+    @property
+    def __signature__(cls) -> inspect.Signature:
+        """The constructor's real signature, so tools (e.g. Sphinx, IDEs) don't show ``(*args, **kwargs)``."""
+        init = inspect.signature(cls.__init__)
+        return init.replace(parameters=list(init.parameters.values())[1:])
 
 
 def construct(cls: type, kwargs: dict[str, Any]):

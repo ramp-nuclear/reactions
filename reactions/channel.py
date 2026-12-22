@@ -28,11 +28,15 @@ class ReactionChannel:
 
     Parameters
     ----------
-    label - How the channel is written, e.g. ``(n,2n)``.
-    ejectiles - Emitted particles and how many of each are emitted per event.
-    projectile - The particle inducing the reaction.
-    residual_state - Isomeric state of the residual nucleus (0 is the ground state), or None when the
-                     channel has no single residual nucleus, as in fission, whose products vary.
+    label : str
+        How the channel is written, e.g. ``(n,2n)``.
+    ejectiles : Mapping[Particle, int]
+        Emitted particles and how many of each are emitted per event.
+    projectile : Particle
+        The particle inducing the reaction.
+    residual_state : int or None
+        Isomeric state of the residual nucleus (0 is the ground state), or None when the channel has
+        no single residual nucleus, as in fission, whose products vary.
 
     """
 
@@ -82,7 +86,8 @@ class ReactionChannel:
 
         Raises
         ------
-        NoUniqueResidualError if the channel has no single residual, as in fission.
+        NoUniqueResidualError
+            If the channel has no single residual, as in fission.
 
         """
         if not self.has_unique_residual:

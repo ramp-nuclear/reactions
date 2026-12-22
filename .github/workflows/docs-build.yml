@@ -26,10 +26,11 @@ jobs:
         pip install -e .
       shell: micromamba-shell {0}
 
+    # Warnings are errors: an autodoc import failure must fail the job, not publish empty pages
     - name: Build Sphinx documentation
       run: |
         cd docs
-        make html
+        make html SPHINXOPTS="-W --keep-going"
         cd ../
       shell: micromamba-shell {0}
 

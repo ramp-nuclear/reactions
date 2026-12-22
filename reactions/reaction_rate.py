@@ -21,11 +21,15 @@ class ReactionRate:
 
     Parameters
     ----------
-    component - Structural name for the component this reaction happens in.
-    reaction - The reaction measured.
-    mean - Average reaction rate in the component, in 1/(s*cm^3).
-    std - Absolute error of the mean. For now, best assumed to be a 1-sigma standard deviation
-          of a normally distributed result.
+    component : str
+        Structural name for the component this reaction happens in.
+    reaction : ReactionLike
+        The reaction measured.
+    mean : float
+        Average reaction rate in the component, in 1/(s*cm^3).
+    std : float
+        Absolute error of the mean. For now, best assumed to be a 1-sigma standard deviation of a
+        normally distributed result.
 
     """
 
@@ -60,7 +64,8 @@ class ReactionRate:
 
         Raises
         ------
-        AttributeError if the reaction has no single product (a :class:`reactions.reaction.Reaction`).
+        AttributeError
+            If the reaction has no single product (a :class:`reactions.reaction.Reaction`).
 
         """
         return self.reaction.product

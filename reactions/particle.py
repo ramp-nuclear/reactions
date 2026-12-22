@@ -26,10 +26,14 @@ class Particle:
 
     Parameters
     ----------
-    charge - The charge of the particle, in elementary charges (i.e, -1 for an electron)
-    mass - Mass of the particle. Used as its A-number.
-    name - Name to call the particle by.
-    sign - Way to represent it in strings, if different from name.
+    charge : int
+        The charge of the particle, in elementary charges (i.e, -1 for an electron).
+    mass : int
+        Mass of the particle. Used as its A-number.
+    name : str
+        Name to call the particle by.
+    sign : str, optional
+        Way to represent it in strings, if different from name.
 
     """
 

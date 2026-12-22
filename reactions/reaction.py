@@ -88,14 +88,20 @@ class Reaction(_ByConstructor, metaclass=Interned):
 
     Parameters
     ----------
-    parent - The nucleus the reaction acts on.
-    channel - What kind of reaction this is.
-    branching - Known products and their branching values, exactly as given by the data.
-                Values need not sum to 1 (fission yields sum to about 2). Empty means no
-                branching data, in which case :meth:`products` follows from the channel.
-    energy - Energy released per event, in eV.
-    energy_err - Uncertainty of the energy, in eV.
-    nu - Mean number of neutrons emitted per event.
+    parent : ZAID
+        The nucleus the reaction acts on.
+    channel : ReactionChannel
+        What kind of reaction this is.
+    branching : Mapping[ZAID, float], optional
+        Known products and their branching values, exactly as given by the data. Values need not
+        sum to 1 (fission yields sum to about 2). Empty means no branching data, in which case
+        :meth:`products` follows from the channel.
+    energy : float, optional
+        Energy released per event, in eV.
+    energy_err : float, optional
+        Uncertainty of the energy, in eV.
+    nu : float, optional
+        Mean number of neutrons emitted per event.
 
     Examples
     --------
